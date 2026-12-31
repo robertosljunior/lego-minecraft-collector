@@ -4,6 +4,13 @@
 
 Projeto independente de um aplicativo Android em português do Brasil. Cadastre um conjunto pelo número, mantenha as construções favoritas na estante e descubra quais outras montagens estão ao alcance. Para cada opção, veja a quantidade que falta, as cores alternativas e a caixa onde procurar.
 
+## Baixar o aplicativo (Android)
+
+**[Baixar a versão mais recente (APK)](https://github.com/robertosljunior/lego-minecraft-collector/releases/latest)**
+
+Na página da release, abra **Assets** e baixe o arquivo `.apk` para instalar no celular ou tablet.
+
+[Ver todas as versões e notas de lançamento](https://github.com/robertosljunior/lego-minecraft-collector/releases).
 
 ## O que já funciona
 
