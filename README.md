@@ -4,7 +4,19 @@
 
 Projeto independente de um aplicativo Android em português do Brasil. Cadastre um conjunto pelo número, mantenha as construções favoritas na estante e descubra quais outras montagens estão ao alcance. Para cada opção, veja a quantidade que falta, as cores alternativas e a caixa onde procurar.
 
-**Estado em 30/12/2026** · Planejamento e referências de teste publicados. A implementação do aplicativo, o APK e a validação em aparelho são as próximas entregas.
+**Estado em 31/12/2026** · A versão 0.1 está implementada e compila em um APK de depuração. O motor, o conversor, a persistência e as telas passam nos testes automatizados no computador. **O uso em celular ou tablet de verdade ainda não foi testado.** Resultados e pendências em [Progresso](docs/PROGRESSO.md).
+
+## O que já funciona
+
+- **Montar** · Ordena os conjuntos do catálogo pelo que falta. Tem busca por número ou nome, favoritos, ordem por menos faltas ou maior cobertura e dois modos, cores originais ou aceitar outras cores.
+- **Ficha da montagem** · Peças necessárias, disponíveis e faltantes por código e cor, minifiguras em separado, a caixa onde procurar cada peça e um texto de faltas para compartilhar.
+- **Simular desmontagem** · Mostra o antes e o depois de liberar cópias protegidas. Nada é gravado.
+- **Coleção** · Cadastro pelo número da caixa, várias cópias, local, proteção para as que ficam na estante e marca de conteúdo conferido. Perdas e reencontros por peça ficam em um histórico que pode ser desfeito.
+- **Peças** · Tudo o que existe na coleção com o lugar de cada unidade, filtros por cor e formato e cadastro de peças e minifiguras avulsas.
+- **Catálogo** · Importa o pacote preparado no computador. Ao trocar um catálogo por outro, mostra antes o que muda. Um arquivo inválido é recusado e o catálogo anterior continua como estava.
+- **Demonstração** · Dois conjuntos fictícios em um banco separado da coleção pessoal.
+
+O aplicativo não pede acesso à internet, conta ou qualquer outra permissão. Abrir um manual oficial usa o navegador do aparelho.
 
 ## Um exemplo com inventários reais
 
@@ -32,12 +44,37 @@ São simulações independentes com dados do [Rebrickable](https://rebrickable.c
 | Programar a comparação | [Motor de inventário](docs/MOTOR.md) | Disponibilidade, alocação, conflitos e exemplos |
 | Construir o app | [Arquitetura Android](docs/ANDROID.md) | Persistência, contratos e compilação no Windows |
 | Verificar resultados | [Plano de testes](docs/TESTES.md) | Casos mínimos e dez comparações de referência |
+| Saber o que já foi provado | [Progresso](docs/PROGRESSO.md) | Matriz de P0 com resultado, evidência e pendências |
+| Alterar o pacote de catálogo ou o domínio | [Contratos](docs/CONTRATOS.md) | Formatos trocados entre conversor, app e motor |
 | Começar a implementação com Claude Code | [Roteiro de execução](docs/claude/INICIO.md) | Primeira entrega executável e como retomá-la |
 
-## Primeira entrega
+## Compilar e testar no Windows
 
-Dois conjuntos fictícios pequenos permitem exercitar o aplicativo sem internet. Um pacote local opcional carrega oito conjuntos reais para reproduzir a tabela. A coleção pessoal começa vazia e o modo de demonstração é isolado.
+É preciso ter o Android Studio com a plataforma Android 37.2 instalada e, para preparar dados reais, Python 3.11 ou mais recente. No PowerShell, na raiz do projeto:
 
-A meta do primeiro APK é fechar o caminho de ponta a ponta. Adicionar uma cópia, protegê-la, cadastrar uma peça avulsa, comparar um alvo, entender as faltas e recuperar tudo após fechar o app. A etapa seguinte organiza a separação física de peças.
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # se não houver Java no PATH
+.\gradlew.bat :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+python -m unittest discover -s tools/tests
+Get-FileHash app\build\outputs\apk\debug\app-debug.apk
+```
+
+O APK fica em `app\build\outputs\apk\debug\app-debug.apk`. A assinatura é de depuração e serve só para teste local. Os testes de tela gravam capturas em `app\build\telas`. Com um aparelho de teste conectado, `.\gradlew.bat :app:connectedDebugAndroidTest` executa a verificação que ainda está pendente. Versões e requisitos estão em [Arquitetura Android](docs/ANDROID.md).
+
+## Preparar dados reais
+
+Para conhecer o aplicativo não é preciso baixar nada. Na tela inicial, toque em **Experimentar com exemplos**. Para comparar conjuntos reais, prepare um pacote no computador uma vez.
+
+1. Baixe para `dados\brutos` os arquivos listados em [Catálogo](docs/CATALOGO.md), sem renomear nem descompactar. A pasta fica fora do Git.
+2. Gere e confira o pacote. O perfil `minecraft-8` contém os oito conjuntos da tabela acima.
+
+   ```powershell
+   python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-v1.json --perfil minecraft-8
+   python tools/conferir_referencia.py
+   ```
+
+3. Copie `dados\catalogo-v1.json` para o aparelho e, no app, toque em **Importar catálogo**.
+
+A coleção pessoal começa vazia. A etapa seguinte do [plano](docs/PLANO.md) organiza a separação física das peças.
 
 Projeto de fãs sem vínculo oficial com LEGO, Minecraft, Mojang ou Microsoft. Marcas e códigos identificam os produtos de referência. Dados pessoais, chaves de API, manuais, fotografias e bases integrais de terceiros ficam fora do repositório.

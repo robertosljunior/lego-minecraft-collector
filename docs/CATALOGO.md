@@ -25,9 +25,17 @@ Inventários de versão 1 consultados em 30/12/2026. O recorte foi deliberadamen
 
 **Por que 495 peças e duas figuras em uma caixa de 502?** Neste recorte, expandir as duas figuras de 21133 resulta em sete componentes. A política `DIRECT_PARTS_FIGURES_SEPARATE_V1` preserva essas figuras como unidades inteiras e compara as 495 peças diretas. Não somar os componentes à figura montada. Evitar usar `sets.num_parts` como denominador.
 
-## Conversor local proposto
+## Conversor local
 
-Entregar em P0 uma ferramenta pequena em Python 3 com biblioteca padrão. Deve consumir arquivos locais, funcionar sem conta e produzir um JSON compacto, legível no Android pelo seletor de documentos. Uma pessoa prepara o pacote no computador uma vez. Depois pode copiá-lo para o aparelho. Em máquinas com pouco espaço, ler os arquivos compactados em fluxo e eliminar a necessidade de um banco global.
+`tools/catalogo.py` é uma ferramenta pequena em Python 3.11 ou mais recente, só com biblioteca padrão. Consome arquivos locais, funciona sem conta e produz um JSON compacto, legível no Android pelo seletor de documentos. Uma pessoa prepara o pacote no computador uma vez. Depois pode copiá-lo para o aparelho. Para caber em máquinas com pouco espaço, lê os arquivos compactados em fluxo e dispensa um banco global.
+
+Baixar os dez arquivos da tabela para `dados/brutos`, que o Git ignora, sem renomear nem descompactar. Depois executar na raiz do projeto.
+
+```text
+python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-v1.json --perfil minecraft-8
+python tools/conferir_referencia.py
+python -m unittest discover -s tools/tests
+```
 
 | Arquivo disponibilizado pela fonte | Uso |
 | --- | --- |
@@ -38,16 +46,29 @@ Entregar em P0 uma ferramenta pequena em Python 3 com biblioteca padrão. Deve c
 | [inventory_minifigs](https://cdn.rebrickable.com/media/downloads/inventory_minifigs.csv.gz) e [minifigs](https://cdn.rebrickable.com/media/downloads/minifigs.csv.gz) | Quantidade e identidade de cada figura |
 | [inventory_sets](https://cdn.rebrickable.com/media/downloads/inventory_sets.csv.gz) | Identificação de pacotes que exigem expansão |
 
-Sequência de processamento definida para a primeira entrega.
+Sequência de processamento.
 
-1. Ler `.csv.gz` com parser CSV real, cabeçalho, UTF-8 e suporte a aspas, vírgulas e campos vazios. Validar colunas por nome. Calcular SHA-256 de cada arquivo de entrada. Limitar tamanho processado e contagem de linhas.
-2. Selecionar os oito `set_num` e sua versão de inventário. Preservar `-1` do conjunto. A edição no código e a versão da lista de peças são campos distintos. Não concatenar versões. Em caso de ambiguidade pedir uma política explícita ou rejeitar com diagnóstico.
+1. Ler `.csv.gz` com parser CSV real, cabeçalho, UTF-8 e suporte a aspas, vírgulas e campos vazios. Validar colunas por nome. Calcular SHA-256 de cada arquivo de entrada. Limitar tamanho processado e contagem de linhas, hoje em 512 MiB descompactados e 5 milhões de linhas por arquivo.
+2. Selecionar os `set_num` e sua versão de inventário. O perfil `minecraft-8` fixa os oito conjuntos do recorte e a versão 1. Preservar `-1` do conjunto. A edição no código e a versão da lista de peças são campos distintos. Não concatenar versões. Em caso de ambiguidade, exigir uma escolha explícita e rejeitar com diagnóstico que liste as versões.
 3. Verificar dependências em `inventory_sets`. Recusar comparação parcial para um pacote composto. Para os demais, selecionar peças e figuras pelos IDs de inventário. Processar `inventory_parts` uma única vez, mantendo apenas as linhas do recorte.
-4. Converter `True` e `False` de forma explícita. Agregar as linhas com a mesma identidade, mantendo extras separados. Validar quantidades positivas, figuras e referências a peças, cores e categorias. Manter nomes originais e aliases PT-BR opcionais.
+4. Converter `True` e `False` de forma explícita. Agregar as linhas com a mesma identidade, mantendo extras separados. Validar quantidades positivas, figuras e referências a peças, cores e categorias. Manter nomes originais, apenas com espaços repetidos e caracteres invisíveis removidos, e aliases PT-BR opcionais.
 5. Gravar identidades, nomes, quantidades, procedência e totais de conferência. Ordenar arrays por chaves estáveis. Criar arquivo temporário, validar por nova leitura e só então mover para o destino. Evitar URLs de imagens, caminhos locais e dados da coleção.
-6. Emitir um diagnóstico por conjunto com quantidade de peças diretas, extras, figuras, linhas rejeitadas e conflitos. Nunca substituir uma ausência por um inventário inventado.
+6. Emitir um diagnóstico por conjunto com quantidade de peças diretas, extras, figuras, linhas agregadas, linhas rejeitadas e conflitos. Nunca substituir uma ausência por um inventário inventado.
 
-A interface prevista do conversor é `python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-v1.json --perfil minecraft-8`. Entregar também um teste offline que gere os CSV mínimos em pasta temporária, inclusive com vírgula em uma descrição. O comando é uma especificação para a implementação futura.
+Um único problema no recorte recusa o pacote inteiro. O diagnóstico cita o arquivo e a linha, o destino anterior continua intacto e o comando termina com código diferente de zero.
+
+| Opção do conversor | Efeito |
+| --- | --- |
+| `--perfil minecraft-8` | Os oito conjuntos do recorte, com inventário versão 1 |
+| `--conjuntos 21137-1 21188-1` | Os códigos informados, no lugar do perfil |
+| `--versao-inventario 2` | A versão usada em todos os códigos de `--conjuntos`. Necessária quando a fonte tem mais de uma |
+| `--data-fonte 2026-12-30` | A data dos arquivos. Sem esta opção, vale a data UTC mais recente gravada nos cabeçalhos gzip. Necessária se nenhum a trouxer |
+
+**Nomes em português.** `tools/nomes_pt_br.json` reúne nomes escritos por este projeto: conjuntos, cores e categorias por código e peças por regra. Uma regra como `Plate Round {m} with Solid Stud` só vale quando casa o nome inteiro. `{m}` é uma medida e `{n}` é um número inteiro. Sem regra, `namePt` fica ausente e o app mostra o nome original. Duas peças do pacote nunca terminam com o mesmo nome em português. Se a tradução coincidir, ela fica com a peça de nome original mais curto, ou com nenhuma em caso de empate. As outras mantêm o original, que é o que as distingue. Mudar um nome muda o `catalogId`.
+
+**Conferência dos resultados.** `tools/conferir_referencia.py` não usa o conversor nem o motor. Soma o pacote por SQL em memória, compara os dez casos de [referencia.json](validacao/referencia.json) campo a campo e só termina com sucesso se todos coincidirem. Hash ou inventário diferente é informado, sem reprovar.
+
+**Testes.** São offline e geram os CSV mínimos em pasta temporária, inclusive com vírgula em uma descrição. Os que conferem o pacote real são pulados quando `dados/catalogo-v1.json` não existe.
 
 ## Contrato de importação no Android
 

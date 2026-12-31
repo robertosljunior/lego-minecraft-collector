@@ -1,0 +1,51 @@
+# Dados locais: CSV do Rebrickable, pacotes gerados e qualquer coleção pessoal
+/dados/
+*.csv
+*.csv.gz
+catalogo-*.json
+*.db
+*.db-shm
+*.db-wal
+
+# Configuração da máquina e credenciais
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Compilação
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Sessões de agentes e logs
+.claude/
+*.log
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt-BR">
+    <string name="app_name">LEGO Minecraft Collector</string>
+
+    <!-- Navegação e ações comuns -->
+    <string name="destino_montar">Montar</string>
+    <string name="destino_colecao">Coleção</string>
+    <string name="destino_pecas">Peças</string>
+    <string name="voltar">Voltar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="fechar">Fechar</string>
+    <string name="salvar">Salvar</string>
+    <string name="salvando">Salvando…</string>
+    <string name="remover">Remover</string>
+    <string name="desfazer">Desfazer</string>
+    <string name="mais_opcoes">Mais opções</string>
+    <string name="limpar_busca">Limpar busca</string>
+    <string name="limpar_filtros">Limpar filtros</string>
+    <string name="aumentar">Aumentar quantidade</string>
+    <string name="diminuir">Diminuir quantidade</string>
+    <string name="carregando">Carregando…</string>
+    <string name="mostrar_origens">Mostrar de onde vêm</string>
+    <string name="ocultar_origens">Ocultar de onde vêm</string>
+    <string name="sem_local">Local não informado</string>
+
+    <!-- Estados de cópias e lotes -->
+    <string name="disponivel">Disponível</string>
+    <string name="protegida">Protegida</string>
+    <string name="conferida">Conferida</string>
+    <string name="estimativa">Estimativa</string>
+
+    <!-- Quantidades -->
+    <plurals name="barra_exatas">
+        <item quantity="one">%1$s exata</item>
+        <item quantity="other">%1$s exatas</item>
+    </plurals>
+    <plurals name="barra_outras_cores">
+        <item quantity="one">%1$s de outra cor</item>
+        <item quantity="other">%1$s de outras cores</item>
+    </plurals>
+    <plurals name="barra_faltam">
+        <item quantity="one">%1$s falta</item>
+        <item quantity="other">%1$s faltam</item>
+    </plurals>
+    <plurals name="pecas">
+        <item quantity="one">%1$s peça</item>
+        <item quantity="other">%1$s peças</item>
+    </plurals>
+    <plurals name="minifiguras">
+        <item quantity="one">%1$s minifigura</item>
+        <item quantity="other">%1$s minifiguras</item>
+    </plurals>
+    <plurals name="copias">
+        <item quantity="one">%1$s cópia</item>
+        <item quantity="other">%1$s cópias</item>
+    </plurals>
+    <plurals name="sobressalentes">
+        <item quantity="one">%1$s sobressalente fora da conta</item>
+        <item quantity="other">%1$s sobressalentes fora da conta</item>
+    </plurals>
+    <string name="quantidade">Quantidade</string>
+    <string name="faixa_de_quantidade">Use de %1$s a %2$s</string>
+    <string name="duas_partes">%1$s e %2$s</string>
+    <string name="identificacao">%1$s · %2$s</string>
+
+    <!-- Montar -->
+    <string name="o_que_vamos_montar">O que vamos montar?</string>
+    <string name="inicio_texto">Cadastre uma caixa pelo número e descubra o que dá para montar com as peças que você já tem.</string>
+    <string name="adicionar_conjunto">Adicionar conjunto</string>
+    <string name="experimentar_com_exemplos">Experimentar com exemplos</string>
+    <string name="importar_catalogo">Importar catálogo</string>
+    <string name="sem_catalogo_inicio">Para usar caixas reais, importe antes o catálogo preparado no computador. Os exemplos funcionam sem ele.</string>
+    <string name="buscar_montagem">Buscar por número ou nome</string>
+    <string name="ordem_menos_faltas">Menos faltas</string>
+    <string name="ordem_maior_cobertura">Maior cobertura</string>
+    <string name="modo_exato">Cores originais</string>
+    <string name="modo_qualquer_cor">Aceitar outras cores</string>
+    <string name="modo_ativo_exato">Contando só a cor original de cada peça.</string>
+    <string name="modo_ativo_qualquer_cor">Aceitando a mesma peça em outra cor. O aspecto final pode mudar.</string>
+    <string name="filtro_favoritos">Favoritos</string>
+    <string name="filtro_ocultar_cadastrados">Ocultar cadastrados</string>
+    <string name="filtro_so_conferidas">Só conferidas</string>
+    <string name="ordem_e_filtros">Ordem e filtros</string>
+    <plurals name="cobre_catalogo">
+        <item quantity="one">A comparação cobre só %1$s conjunto importado.</item>
+        <item quantity="other">A comparação cobre só os %1$s conjuntos importados.</item>
+    </plurals>
+    <string name="cartao_cobertura">%1$s de %2$s peças · %3$s</string>
+    <string name="nenhuma_falta">Nenhuma peça em falta</string>
+    <plurals name="faltam_pecas">
+        <item quantity="one">Falta %1$s peça</item>
+        <item quantity="other">Faltam %1$s peças</item>
+    </plurals>
+    <plurals name="faltam_minifiguras">
+        <item quantity="one">Falta %1$s minifigura</item>
+        <item quantity="other">Faltam %1$s minifiguras</item>
+    </plurals>
+    <string name="figuras_nao_verificadas">Figuras não verificadas</string>
+    <string name="inclui_propria_copia">Conta com a sua cópia deste conjunto</string>
+    <string name="favoritar">Marcar %1$s como favorito</string>
+    <string name="desfavoritar">Tirar %1$s dos favoritos</string>
+    <string name="secao_figuras_nao_verificadas">Figuras não verificadas</string>
+    <string name="secao_figuras_nao_verificadas_texto">O catálogo não informa as minifiguras destes conjuntos. As peças podem ser comparadas, mas não dá para afirmar que estão completos.</string>
+    <string name="secao_sem_inventario">Inventário indisponível</string>
+    <string name="secao_sem_inventario_texto">O catálogo não traz a lista de peças destes conjuntos, então eles ficam fora da ordem.</string>
+    <string name="sem_resultado">Nada encontrado</string>
+    <string name="sem_resultado_texto">Nenhum conjunto importado combina com a busca e os filtros atuais.</string>
+    <plurals name="so_protegidas">
+        <item quantity="one">Há %1$s cópia na estante, e ela está protegida.</item>
+        <item quantity="other">Há %1$s cópias na estante, todas protegidas.</item>
+    </plurals>
+    <string name="so_protegidas_texto">Nenhuma peça está livre agora. Simule a desmontagem para ver o que mudaria. As cópias continuam protegidas.</string>
+    <string name="sem_estoque_livre">Nenhuma peça livre com este filtro</string>
+    <string name="sem_estoque_livre_texto">As cópias e peças avulsas livres ainda não foram conferidas. Desligue Só conferidas para contar com elas como estimativa.</string>
+    <string name="simular_desmontagem">Simular desmontagem</string>
+    <plurals name="simulacao_geral">
+        <item quantity="one">Simulação: contando com %1$s cópia protegida. Nada foi alterado.</item>
+        <item quantity="other">Simulação: contando com %1$s cópias protegidas. Nada foi alterado.</item>
+    </plurals>
+    <string name="encerrar_simulacao">Encerrar simulação</string>
+    <string name="escolha_um_alvo">Escolha um conjunto</string>
+    <string name="escolha_um_alvo_texto">Os detalhes da comparação aparecem aqui.</string>
+
+    <!-- Alvo -->
+    <string name="numero_de_total">%1$s de %2$s</string>
+    <string name="pecas_cores_originais">peças nas cores originais · %1$s</string>
+    <string name="pecas_outras_cores">peças aceitando outras cores · %1$s</string>
+    <plurals name="ainda_faltam_pecas">
+        <item quantity="one">Ainda falta %1$s peça de %2$s.</item>
+        <item quantity="other">Ainda faltam %1$s peças de %2$s.</item>
+    </plurals>
+    <plurals name="tipos_e_cores">
+        <item quantity="one">%1$s tipo e cor</item>
+        <item quantity="other">%1$s tipos e cores</item>
+    </plurals>
+    <plurals name="faltam_tambem_minifiguras">
+        <item quantity="one">Falta também %1$s minifigura.</item>
+        <item quantity="other">Faltam também %1$s minifiguras.</item>
+    </plurals>
+    <plurals name="outras_cores_aproveita">
+        <item quantity="one">Aceitar outras cores permite aproveitar mais %1$s peça.</item>
+        <item quantity="other">Aceitar outras cores permite aproveitar mais %1$s peças.</item>
+    </plurals>
+    <plurals name="ainda_faltara">
+        <item quantity="one">Ainda faltará %1$s.</item>
+        <item quantity="other">Ainda faltarão %1$s.</item>
+    </plurals>
+    <string name="outras_cores_completa">Não faltaria nenhuma peça.</string>
+    <string name="outras_cores_nao_ajuda">Aceitar outras cores não reduz as faltas deste conjunto.</string>
+    <plurals name="outras_cores_em_uso">
+        <item quantity="one">%1$s peça entra em outra cor. O aspecto final pode mudar.</item>
+        <item quantity="other">%1$s peças entram em outra cor. O aspecto final pode mudar.</item>
+    </plurals>
+    <string name="situacao_sem_inventario">Inventário indisponível</string>
+    <string name="situacao_sem_inventario_texto">O catálogo não traz a lista de peças deste conjunto. Não dá para dizer se ele pode ser montado.</string>
+    <string name="situacao_figuras_nao_verificadas">Peças completas. Figuras não verificadas.</string>
+    <plurals name="situacao_faltam_figuras">
+        <item quantity="one">Peças completas. Falta %1$s minifigura.</item>
+        <item quantity="other">Peças completas. Faltam %1$s minifiguras.</item>
+    </plurals>
+    <string name="situacao_outras_cores">Dá para montar com outras cores</string>
+    <string name="situacao_provavel">Provavelmente completo. Confira as caixas.</string>
+    <string name="situacao_completo">Completo nas cores originais</string>
+    <string name="estimativa_alvo">Estimativa: parte das peças vem de caixas que ninguém conferiu.</string>
+    <plurals name="nao_contar_propria">
+        <item quantity="one">Não contar a cópia deste conjunto</item>
+        <item quantity="other">Não contar as cópias deste conjunto</item>
+    </plurals>
+    <string name="nao_contar_propria_texto">Responde se dá para montar mais um.</string>
+    <string name="numeros_da_simulacao">Números da simulação. Nada foi alterado.</string>
+    <string name="simulacao_titulo">Simulação de desmontagem</string>
+    <string name="simulacao_aviso">Nada é alterado. Para liberar de verdade, abra a ficha da cópia na Coleção.</string>
+    <string name="simulacao_escolha">Escolha as cópias protegidas que entrariam no estoque.</string>
+    <string name="simulacao_sem_protegidas">Não há cópias protegidas para simular.</string>
+    <string name="simulacao_filtrada">As cópias não conferidas continuam fora por causa do filtro Só conferidas.</string>
+    <string name="simulacao_antes">Antes</string>
+    <string name="simulacao_depois">Com a simulação</string>
+    <string name="ganho_nenhum">Não muda as faltas</string>
+    <plurals name="ganho_pecas">
+        <item quantity="one">Falta %1$s peça a menos</item>
+        <item quantity="other">Faltam %1$s peças a menos</item>
+    </plurals>
+    <plurals name="ganho_minifiguras">
+        <item quantity="one">%1$s minifigura a mais</item>
+        <item quantity="other">%1$s minifiguras a mais</item>
+    </plurals>
+    <string name="liberada_na_simulacao">Liberada na simulação</string>
+    <string name="compartilhar_faltas">Compartilhar faltas</string>
+    <string name="compartilhar">Compartilhar</string>
+    <string name="previa_compartilhar">Texto que será compartilhado</string>
+    <string name="previa_compartilhar_simulacao">O texto usa os números da simulação.</string>
+    <string name="abrir_manual">Abrir manual</string>
+    <string name="abrir_manual_aviso">Abre a página oficial no navegador. Pode exigir internet.</string>
+    <string name="sem_navegador">Nenhum navegador disponível para abrir o manual.</string>
+    <string name="sem_app_de_arquivos">Nenhum aplicativo de arquivos disponível neste aparelho.</string>
+    <string name="abrir_ficha_de">Abrir a ficha de %1$s, %2$s</string>
+    <plurals name="usadas_de_outra_cor">
+        <item quantity="one">%1$s unidade usada é de outra cor.</item>
+        <item quantity="other">%1$s unidades usadas são de outra cor.</item>
+    </plurals>
+    <string name="sem_leitura">Não foi possível abrir a coleção</string>
+    <string name="sem_leitura_texto">Nada foi apagado. Verifique o espaço livre no aparelho e tente de novo.</string>
+    <string name="tentar_de_novo">Tentar de novo</string>
+    <string name="sem_app_para_compartilhar">Nenhum aplicativo disponível para compartilhar.</string>
+    <string name="aba_pecas">Peças</string>
+    <string name="aba_onde">Onde procurar</string>
+    <string name="aba_minifiguras">Minifiguras</string>
+    <string name="so_faltantes">Só faltantes</string>
+    <string name="necessarias">Necessárias</string>
+    <string name="disponiveis">Disponíveis</string>
+    <string name="usadas">Usadas</string>
+    <string name="faltam">Faltam</string>
+    <string name="codigo_e_cor">Código %1$s · Cor %2$d</string>
+    <string name="codigo">Código %1$s</string>
+    <string name="cor_desconhecida">Cor sem nome</string>
+    <string name="peca_sem_descricao">Peça sem descrição</string>
+    <string name="figura_sem_descricao">Figura sem descrição</string>
+    <string name="linha_falada">%1$s, %2$s, código %3$s, cor %4$d. Precisamos de %5$s. Temos %6$s. Usadas %7$s. Faltam %8$s.</string>
+    <string name="linha_figura_falada">%1$s, código %2$s. Precisamos de %3$s. Temos %4$s. Faltam %5$s.</string>
+    <string name="nenhuma_origem">Nenhuma unidade livre na sua coleção.</string>
+    <string name="origem_quantidade">%1$s em %2$s</string>
+    <string name="no_lugar_de">%1$s, no lugar de %2$s</string>
+    <string name="origem_copia">%1$s · conjunto %2$s</string>
+    <string name="origem_copia_numerada">%1$s · conjunto %2$s, cópia %3$d</string>
+    <string name="origem_avulsa">%1$s · avulsas</string>
+    <string name="nada_a_procurar">Nada a separar</string>
+    <string name="nada_a_procurar_texto">Nenhuma peça livre da sua coleção serve para este conjunto.</string>
+    <string name="nenhum_faltante">Nenhuma peça em falta neste modo.</string>
+    <string name="progresso_minifiguras">%1$s de %2$s minifiguras</string>
+    <string name="minifiguras_explicacao">Contamos figuras inteiras. Partes soltas não substituem uma figura.</string>
+    <string name="sem_minifiguras">Este conjunto não tem minifiguras.</string>
+    <string name="figuras_nao_verificadas_texto">O catálogo não informa as minifiguras deste conjunto, então ele nunca aparece como completo.</string>
+    <string name="alvo_ausente">Este conjunto não está no catálogo atual</string>
+
+    <!-- Coleção -->
+    <string name="buscar_na_colecao">Buscar por conjunto ou local</string>
+    <string name="colecao_vazia">Sua coleção está vazia</string>
+    <string name="colecao_vazia_texto">Adicione a primeira caixa ou cadastre peças avulsas.</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_disponiveis">Disponíveis</string>
+    <string name="filtro_protegidas">Protegidas</string>
+    <string name="filtro_estimativas">Não conferidas</string>
+    <string name="sem_copias_no_filtro">Nenhuma cópia combina com a busca e o filtro atuais.</string>
+    <string name="copia_numerada">Cópia %1$d de %2$d</string>
+    <string name="copia_unica">Cópia única</string>
+    <string name="escolha_uma_copia">Escolha uma cópia</string>
+    <string name="escolha_uma_copia_texto">A ficha com local, proteção e perdas aparece aqui.</string>
+    <string name="menu_fontes">Fontes e contagens</string>
+    <string name="menu_demonstracao">Abrir demonstração</string>
+    <plurals name="avulsas_na_colecao">
+        <item quantity="one">%1$s lote de peças avulsas</item>
+        <item quantity="other">%1$s lotes de peças avulsas</item>
+    </plurals>
+    <string name="ver_em_pecas">Ver em Peças</string>
+
+    <!-- Ficha da cópia -->
+    <plurals name="ficha_perdas">
+        <item quantity="one">%1$s peça ou figura registrada como perdida</item>
+        <item quantity="other">%1$s peças ou figuras registradas como perdidas</item>
+    </plurals>
+    <string name="ficha_sem_perdas">Nenhuma perda registrada</string>
+    <plurals name="perdidas">
+        <item quantity="one">%1$s perdida</item>
+        <item quantity="other">%1$s perdidas</item>
+    </plurals>
+    <string name="ficha_local">Onde fica</string>
+    <string name="ficha_protecao">Protegida</string>
+    <string name="ficha_protecao_ligada">Fica montada na estante. As peças não entram nas comparações.</string>
+    <string name="ficha_protecao_desligada">As peças estão livres para outras montagens.</string>
+    <string name="liberar_titulo">Liberar esta cópia?</string>
+    <string name="liberar_texto">As peças dela passam a contar nas comparações. Você pode proteger de novo quando quiser.</string>
+    <string name="liberar">Liberar</string>
+    <string name="ficha_conferida">Conteúdo conferido</string>
+    <string name="ficha_conferida_ligada">Alguém confirmou que as peças estão na caixa.</string>
+    <string name="ficha_conferida_desligada">Supomos que está completa. Os resultados aparecem como estimativa.</string>
+    <string name="revisao_anterior">Esta cópia usa a lista de peças de um catálogo anterior. O catálogo novo não mudou a cópia nem as perdas.</string>
+    <string name="registrar_perda">Registrar perda</string>
+    <string name="registrar_perda_ajuda">Escolha a peça ou figura que não está na caixa.</string>
+    <string name="buscar_na_copia">Buscar na cópia</string>
+    <plurals name="saldo_na_copia">
+        <item quantity="one">%1$s na cópia</item>
+        <item quantity="other">%1$s na cópia</item>
+    </plurals>
+    <string name="quantas_perdidas">Quantas se perderam?</string>
+    <string name="quantas_encontradas">Quantas foram encontradas?</string>
+    <string name="devolver_a_copia">Devolver à cópia</string>
+    <string name="encontrei_a_peca">Encontrei</string>
+    <string name="encontrei_descricao">Encontrei %1$s</string>
+    <string name="reencontro_ajuda">Devolve unidades à cópia. Para uma peça que não é desta caixa, cadastre uma avulsa em Peças.</string>
+    <string name="perdas_atuais">Perdas atuais</string>
+    <string name="historico">Histórico de correções</string>
+    <plurals name="historico_perda">
+        <item quantity="one">Perda de %1$s</item>
+        <item quantity="other">Perda de %1$s</item>
+    </plurals>
+    <plurals name="historico_reencontro">
+        <item quantity="one">%1$s encontrada</item>
+        <item quantity="other">%1$s encontradas</item>
+    </plurals>
+    <string name="historico_estorno_de_perda">Perda desfeita</string>
+    <string name="historico_estorno_de_reencontro">Encontro desfeito</string>
+    <string name="historico_desfeita">Já desfeita</string>
+    <string name="desfazer_correcao">Desfazer: %1$s, %2$s</string>
+    <string name="motivo_perdida">Não está na caixa</string>
+    <string name="remover_copia">Remover cópia</string>
+    <string name="remover_copia_titulo">Remover esta cópia?</string>
+    <string name="remover_copia_texto">A coleção perde %1$s, e o histórico de perdas desta cópia. O catálogo e as outras cópias não mudam.</string>
+    <string name="copia_removida">Cópia removida</string>
+    <string name="salvar_local">Salvar local</string>
+    <string name="local_salvo">Local atualizado</string>
+    <string name="perda_registrada">Perda registrada</string>
+    <string name="reencontro_registrado">Unidades devolvidas à cópia</string>
+    <string name="correcao_desfeita">Correção desfeita</string>
+
+    <!-- Adicionar conjunto -->
+    <string name="adicionar_busca">Número da caixa ou nome</string>
+    <string name="adicionar_busca_ajuda" tools:ignore="TypographyDashes">Exemplos: 21137, 21137-1 ou parte do nome.</string>
+    <string name="conjunto_dados">%1$s · %2$d · edição %3$s</string>
+    <plurals name="total_da_caixa">
+        <item quantity="one">%1$s peça declarada na caixa</item>
+        <item quantity="other">%1$s peças declaradas na caixa</item>
+    </plurals>
+    <string name="mais_de_uma_edicao">Há mais de uma edição deste número. Confira o código da sua caixa antes de escolher.</string>
+    <string name="codigo_inexistente">Este conjunto não está no catálogo importado</string>
+    <string name="codigo_inexistente_texto">Confira o número ou importe um catálogo que inclua essa caixa.</string>
+    <string name="codigo_inexistente_demo">A demonstração só tem os conjuntos de exemplo. Para usar caixas reais, saia dela.</string>
+    <string name="sair_da_demonstracao">Sair da demonstração</string>
+    <string name="sem_catalogo">Ainda não há catálogo</string>
+    <string name="sem_catalogo_texto">O catálogo traz a lista de peças de cada caixa. Prepare o arquivo no computador e importe aqui.</string>
+    <string name="trocar_conjunto">Trocar conjunto</string>
+    <string name="quantas_copias">Quantas cópias?</string>
+    <string name="onde_ficam">Onde ficam?</string>
+    <string name="local_exemplo">Nome da caixa ou do lugar</string>
+    <string name="sugestao_caixa_azul">Caixa azul</string>
+    <string name="sugestao_estante">Estante</string>
+    <string name="sugestao_gaveta">Gaveta</string>
+    <string name="sugestao_armario">Armário</string>
+    <string name="como_estao">Como estão?</string>
+    <string name="disponivel_explicacao">Desmontada ou livre para desmontar.</string>
+    <string name="protegida_explicacao">Montada na estante. Não fornece peças.</string>
+    <string name="conteudo_conferido">Já conferi o conteúdo</string>
+    <string name="conteudo_conferido_texto">Sem conferência, supomos que está completa e marcamos os resultados como estimativa.</string>
+    <plurals name="ja_ha_copias">
+        <item quantity="one">Você já tem %1$s cópia deste conjunto. Salvar acrescenta outra.</item>
+        <item quantity="other">Você já tem %1$s cópias deste conjunto. Salvar acrescenta outras.</item>
+    </plurals>
+    <string name="resumo">Resumo</string>
+    <string name="resumo_adicionar">%1$s de %2$s (%3$s)</string>
+    <string name="resumo_conteudo">Cada cópia traz %1$s.</string>
+    <plurals name="copias_salvas">
+        <item quantity="one">%1$s cópia adicionada</item>
+        <item quantity="other">%1$s cópias adicionadas</item>
+    </plurals>
+
+    <!-- Peças -->
+    <string name="buscar_peca">Código ou descrição</string>
+    <string name="filtro_cor">Cor</string>
+    <string name="filtro_formato">Formato</string>
+    <string name="filtro_cor_ativo">Cor: %1$s</string>
+    <string name="filtro_formato_ativo">Formato: %1$s</string>
+    <string name="todas_as_cores">Todas as cores</string>
+    <string name="todos_os_formatos">Todos os formatos</string>
+    <string name="formato_minifiguras">Minifiguras inteiras</string>
+    <plurals name="livres">
+        <item quantity="one">%1$s livre</item>
+        <item quantity="other">%1$s livres</item>
+    </plurals>
+    <plurals name="em_protegidas">
+        <item quantity="one">%1$s em cópia protegida</item>
+        <item quantity="other">%1$s em cópias protegidas</item>
+    </plurals>
+    <string name="pecas_vazio">Nenhuma peça cadastrada</string>
+    <string name="pecas_vazio_texto">As peças das suas caixas aparecem aqui com o lugar de cada uma.</string>
+    <string name="pecas_sem_resultado_texto">Nenhuma peça da coleção combina com a busca e os filtros atuais.</string>
+    <string name="escolha_uma_peca">Escolha uma peça</string>
+    <string name="escolha_uma_peca_texto">Os lugares onde ela está aparecem aqui.</string>
+    <string name="onde_esta">Onde está</string>
+    <string name="cadastrar_avulsa">Cadastrar avulsa</string>
+    <string name="avulsa_aviso">Cadastre só o que não pertence a uma cópia já registrada. Uma peça retirada de uma caixa cadastrada seria contada duas vezes.</string>
+    <string name="avulsa_tipo_peca">Peça</string>
+    <string name="avulsa_tipo_figura">Minifigura</string>
+    <string name="escolha_a_peca">Qual peça?</string>
+    <string name="escolha_a_figura">Qual minifigura?</string>
+    <string name="escolha_a_cor">Qual cor?</string>
+    <string name="outra_cor">Outra cor</string>
+    <string name="trocar">Trocar</string>
+    <string name="quantas_unidades">Quantas unidades?</string>
+    <string name="onde_fica">Onde fica?</string>
+    <string name="ja_conferi">Já conferi a quantidade</string>
+    <string name="avulsa_salva">Avulsa cadastrada</string>
+    <string name="avulsa_atualizada">Avulsa atualizada</string>
+    <string name="avulsa_removida">Avulsa removida</string>
+    <string name="editar_avulsa">Editar avulsa</string>
+    <string name="editar_avulsa_em">Editar avulsa em %1$s</string>
+    <string name="editar">Editar</string>
+    <string name="remover_avulsa_em">Remover avulsa em %1$s</string>
+    <string name="remover_avulsa_titulo">Remover este lote avulso?</string>
+    <string name="remover_avulsa_texto">A coleção perde %1$s. As cópias não mudam.</string>
+    <string name="mais_resultados">Mostrando os primeiros %1$d. Escreva mais para reduzir a lista.</string>
+
+    <!-- Importação -->
+    <string name="importar_texto">O catálogo é um arquivo preparado uma vez no computador, com os dados públicos do Rebrickable. Ele fica só neste aparelho.</string>
+    <string name="importar_passo_1">No computador, siga as instruções do README do projeto para gerar o arquivo catalogo-v1.json.</string>
+    <string name="importar_passo_2">Copie o arquivo para este aparelho por cabo ou pelo aplicativo que preferir.</string>
+    <string name="importar_passo_3">Toque em Escolher arquivo e selecione o catálogo.</string>
+    <string name="escolher_arquivo">Escolher arquivo</string>
+    <string name="escolher_outro">Escolher outro arquivo</string>
+    <string name="conferindo_arquivo">Conferindo o arquivo…</string>
+    <string name="gravando_catalogo">Gravando o catálogo…</string>
+    <string name="importar_previa">O que muda</string>
+    <plurals name="previa_total">
+        <item quantity="one">O arquivo tem %1$s conjunto.</item>
+        <item quantity="other">O arquivo tem %1$s conjuntos.</item>
+    </plurals>
+    <string name="previa_novos">Novos: %1$s</string>
+    <string name="previa_revisados">Lista de peças revisada: %1$s</string>
+    <string name="previa_ausentes">Saem da busca: %1$s</string>
+    <plurals name="mais_conjuntos">
+        <item quantity="one">mais %1$s</item>
+        <item quantity="other">mais %1$s</item>
+    </plurals>
+    <string name="previa_colecao">Suas cópias, perdas e peças avulsas não mudam.</string>
+    <plurals name="previa_copias_antigas">
+        <item quantity="one">%1$s cópia continua com a lista de peças em que foi cadastrada.</item>
+        <item quantity="other">%1$s cópias continuam com a lista de peças em que foram cadastradas.</item>
+    </plurals>
+    <string name="trocar_catalogo">Trocar catálogo</string>
+    <string name="importado">Catálogo pronto</string>
+    <plurals name="importado_texto">
+        <item quantity="one">%1$s conjunto disponível para cadastro e comparação. Seu estoque não mudou.</item>
+        <item quantity="other">%1$s conjuntos disponíveis para cadastro e comparação. Seu estoque não mudou.</item>
+    </plurals>
+    <string name="importado_igual">Este catálogo já estava em uso</string>
+    <string name="importado_igual_texto">Nada mudou.</string>
+    <string name="importar_recusado">O arquivo não foi importado</string>
+    <string name="importar_preservado">Nada foi alterado neste aparelho.</string>
+    <string name="importar_falha_leitura">Não foi possível abrir o arquivo. Escolha de novo.</string>
+    <string name="catalogo_atual">Catálogo em uso: %1$s, dados de %2$s</string>
+    <plurals name="conjuntos">
+        <item quantity="one">%1$s conjunto</item>
+        <item quantity="other">%1$s conjuntos</item>
+    </plurals>
+
+    <!-- Fontes e contagens -->
+    <string name="fontes_pecas_titulo">Peças diretas</string>
+    <string name="fontes_pecas_texto">Contamos as peças da lista principal de cada conjunto, por código e cor. O total pode ser menor que o impresso na caixa, que inclui as partes das minifiguras.</string>
+    <string name="fontes_figuras_titulo">Minifiguras</string>
+    <string name="fontes_figuras_texto">Cada figura conta inteira e em separado. Se o catálogo não informar as figuras, o conjunto não aparece como completo.</string>
+    <string name="fontes_sobressalentes_titulo">Sobressalentes</string>
+    <string name="fontes_sobressalentes_texto">As peças extras da caixa ficam fora da conta. Se você encontrou uma sobra, cadastre como avulsa uma única vez.</string>
+    <string name="fontes_estimativa_titulo">Estimativa</string>
+    <string name="fontes_estimativa_texto">Aparece quando alguma peça contada vem de uma caixa que ninguém conferiu. O filtro Só conferidas ignora essas caixas.</string>
+    <string name="fontes_cores_titulo">Outras cores</string>
+    <string name="fontes_cores_texto">Primeiro atendemos todas as cores originais. Só as sobras do mesmo código cobrem outras cores. Uma peça lisa nunca substitui uma estampada.</string>
+    <string name="fontes_catalogo_titulo">Origem do catálogo</string>
+    <string name="fontes_catalogo_texto">Fonte: %1$s. Dados de %2$s. Identificador %3$s.</string>
+    <string name="fontes_sem_catalogo">Nenhum catálogo importado.</string>
+    <string name="fontes_privacidade_titulo">Privacidade</string>
+    <string name="fontes_privacidade_texto">O aplicativo não usa internet, conta nem telemetria. Sua coleção fica neste aparelho.</string>
+    <string name="fontes_vinculo">Projeto de fãs sem vínculo oficial com LEGO, Minecraft, Mojang ou Microsoft.</string>
+
+    <!-- Demonstração -->
+    <string name="demo_faixa">Demonstração com dados fictícios</string>
+    <string name="demo_sair">Sair</string>
+    <string name="demo_reiniciar">Reiniciar</string>
+    <string name="demo_reiniciar_titulo">Reiniciar a demonstração?</string>
+    <string name="demo_reiniciar_texto">As cópias e peças de exemplo serão apagadas. Sua coleção pessoal não muda.</string>
+    <string name="demo_reiniciada">Demonstração reiniciada</string>
+    <string name="demo_falhou">Não foi possível preparar os exemplos. Verifique o espaço livre no aparelho.</string>
+    <string name="demo_inicio">Comece com a Torre de vigia</string>
+    <string name="demo_inicio_texto">Adicione a torre de exemplo e veja quanto falta para montar a Ponte pequena.</string>
+    <string name="demo_adicionar_torre">Adicionar a Torre de vigia</string>
+    <string name="demo_escolher_outro">Escolher outro conjunto</string>
+    <string name="demo_local">Caixa azul</string>
+
+    <!-- Recusas de gravação -->
+    <string name="recusa_nao_encontrado">Este item não existe mais. A tela foi atualizada.</string>
+    <string name="recusa_quantidade">Quantidade inválida.</string>
+    <string name="recusa_saldo">Não há tantas unidades na cópia.</string>
+    <string name="recusa_devolucao">A devolução passaria do que foi perdido. Desfaça antes a correção mais recente dessa peça.</string>
+    <string name="recusa_ja_estornada">Esta correção já foi desfeita.</string>
+    <string name="recusa_sem_espaco">Falta espaço no aparelho. Nada foi alterado.</string>
+    <string name="recusa_falha">Não foi possível salvar. Nada foi alterado. Tente de novo.</string>
+</resources>

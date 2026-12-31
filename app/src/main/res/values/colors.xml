@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo_da_janela">#FBF8F2</color>
+    <color name="icone_fundo">#2F6B3C</color>
+    <color name="icone_frente">#FFF8E7</color>
+    <color name="icone_detalhe">#F2C14E</color>
+</resources>

@@ -58,6 +58,18 @@ Leituras de Room alimentam repositórios locais. Combinar filtros e inventário 
 ## Ambiente e tamanho
 
 - Planejar `minSdk 26` como ponto inicial. Confirmar com o aparelho alvo e registrar a decisão na primeira entrega. Escolher combinações estáveis e compatíveis de JDK, Gradle, Android Gradle Plugin, Kotlin, Compose, KSP e Room conforme o ambiente. Fixar versões e checksum da distribuição Gradle. Manter o wrapper oficial completo.
+- **Versões adotadas em 31/12/2026**, fixadas em `gradle/libs.versions.toml` e em `gradle/wrapper/gradle-wrapper.properties`.
+
+  | Componente | Versão | Motivo |
+  | --- | --- | --- |
+  | JDK | 25.0.4.1, o `jbr` do Android Studio | Já instalado. O código gerado é compatível com Java 17 |
+  | Gradle | 9.9.4 com SHA-256 fixado | Já presente no cache do wrapper |
+  | Android Gradle Plugin | 9.5.3 | Traz o suporte a Kotlin embutido, sem o plugin `kotlin-android` |
+  | Kotlin, Compose e serialização | 2.5.0 | Mesma versão para compilador e plugins |
+  | KSP e Room | 2.3.16 e 2.8.5 | Esquemas exportados em `app/schemas` |
+  | Compose BOM | 2026.12.00 | Exige compilar contra a plataforma 37.1 ou mais recente |
+  | SDK | compilação 37.2, alvo 37, mínimo 26 | O mínimo ainda depende de confirmar o aparelho de uso |
+
 - No Windows, verificar primeiro as ferramentas existentes, SDK, espaço livre no projeto e nos caches. Trabalhar nativamente. Não instalar WSL, Docker, Android Studio, imagens de emulador ou SDKs globais por conta própria. Evitar clones de outros projetos e downloads integrais de mídia.
 - Se faltar SDK, preservar a possibilidade de testar `:core` em JVM, por exemplo com um modo de build que inclua somente o módulo de domínio. Se faltar compilador ou wrapper, registrar exatamente o que impediu cada comando. Testar o conversor de forma independente.
 - Não incluir credenciais, `local.properties`, dados brutos, catálogos pessoais, logs de agentes, chaves de assinatura ou builds no Git. O wrapper oficial é um componente de compilação. Documentar sua procedência.
@@ -65,13 +77,16 @@ Leituras de Room alimentam repositórios locais. Combinar filtros e inventário 
 
 ## Verificação prevista
 
-No Windows, depois de criado o projeto, o caminho normal é o seguinte.
+No Windows, o caminho normal no PowerShell é o seguinte. A primeira linha só é necessária se não houver `java` no `PATH`.
 
 ```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat :core:test
 python -m unittest discover -s tools/tests
 .\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
+
+Sem SDK Android, `.\gradlew.bat -PsomenteCore=true :core:test` compila e testa só o domínio.
 
 Com dispositivo de testes autorizado e disponível, executar `.\gradlew.bat :app:connectedDebugAndroidTest`. Sem dispositivo, registrar o teste pendente. Confirmar o arquivo `app/build/outputs/apk/debug/app-debug.apk`, tamanho, data e SHA-256 antes de anunciar um APK. A assinatura de depuração serve para validar a aplicação localmente.
 

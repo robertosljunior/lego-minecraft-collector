@@ -1,0 +1,926 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "a302f48359c7db77f246749fbb6a67cc",
+    "entities": [
+      {
+        "tableName": "catalogo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`catalogId` TEXT NOT NULL, `versaoDoEsquema` INTEGER NOT NULL, `fonte` TEXT NOT NULL, `dataDaFonte` TEXT NOT NULL, `politica` TEXT NOT NULL, `hashesDaFonte` TEXT NOT NULL, `importadoEm` INTEGER NOT NULL, `ativo` INTEGER, PRIMARY KEY(`catalogId`))",
+        "fields": [
+          {
+            "fieldPath": "catalogId",
+            "columnName": "catalogId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versaoDoEsquema",
+            "columnName": "versaoDoEsquema",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fonte",
+            "columnName": "fonte",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataDaFonte",
+            "columnName": "dataDaFonte",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "politica",
+            "columnName": "politica",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hashesDaFonte",
+            "columnName": "hashesDaFonte",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importadoEm",
+            "columnName": "importadoEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ativo",
+            "columnName": "ativo",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "catalogId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalogo_ativo",
+            "unique": true,
+            "columnNames": [
+              "ativo"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_catalogo_ativo` ON `${TABLE_NAME}` (`ativo`)"
+          }
+        ]
+      },
+      {
+        "tableName": "revisao_conjunto",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `conteudoHash` TEXT NOT NULL, `setNum` TEXT NOT NULL, `nome` TEXT NOT NULL, `nomePt` TEXT, `ano` INTEGER NOT NULL, `temaId` INTEGER NOT NULL, `totalDeclarado` INTEGER NOT NULL, `inventarioId` INTEGER NOT NULL, `inventarioVersao` INTEGER NOT NULL, `totalPecas` INTEGER NOT NULL, `totalSobressalentes` INTEGER NOT NULL, `totalFiguras` INTEGER, `disponivel` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conteudoHash",
+            "columnName": "conteudoHash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "setNum",
+            "columnName": "setNum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomePt",
+            "columnName": "nomePt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ano",
+            "columnName": "ano",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "temaId",
+            "columnName": "temaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalDeclarado",
+            "columnName": "totalDeclarado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inventarioId",
+            "columnName": "inventarioId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inventarioVersao",
+            "columnName": "inventarioVersao",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalPecas",
+            "columnName": "totalPecas",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalSobressalentes",
+            "columnName": "totalSobressalentes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalFiguras",
+            "columnName": "totalFiguras",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "disponivel",
+            "columnName": "disponivel",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_revisao_conjunto_conteudoHash",
+            "unique": true,
+            "columnNames": [
+              "conteudoHash"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_revisao_conjunto_conteudoHash` ON `${TABLE_NAME}` (`conteudoHash`)"
+          },
+          {
+            "name": "index_revisao_conjunto_setNum",
+            "unique": false,
+            "columnNames": [
+              "setNum"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_revisao_conjunto_setNum` ON `${TABLE_NAME}` (`setNum`)"
+          }
+        ]
+      },
+      {
+        "tableName": "composicao_peca",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`revisaoId` INTEGER NOT NULL, `partNum` TEXT NOT NULL, `corId` INTEGER NOT NULL, `sobressalente` INTEGER NOT NULL, `quantidade` INTEGER NOT NULL, PRIMARY KEY(`revisaoId`, `partNum`, `corId`, `sobressalente`), FOREIGN KEY(`revisaoId`) REFERENCES `revisao_conjunto`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`partNum`) REFERENCES `peca`(`partNum`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`corId`) REFERENCES `cor`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "revisaoId",
+            "columnName": "revisaoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "partNum",
+            "columnName": "partNum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "corId",
+            "columnName": "corId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sobressalente",
+            "columnName": "sobressalente",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantidade",
+            "columnName": "quantidade",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "revisaoId",
+            "partNum",
+            "corId",
+            "sobressalente"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_composicao_peca_partNum_corId",
+            "unique": false,
+            "columnNames": [
+              "partNum",
+              "corId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_composicao_peca_partNum_corId` ON `${TABLE_NAME}` (`partNum`, `corId`)"
+          },
+          {
+            "name": "index_composicao_peca_corId",
+            "unique": false,
+            "columnNames": [
+              "corId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_composicao_peca_corId` ON `${TABLE_NAME}` (`corId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "revisao_conjunto",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisaoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "peca",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "partNum"
+            ],
+            "referencedColumns": [
+              "partNum"
+            ]
+          },
+          {
+            "table": "cor",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "corId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "composicao_figura",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`revisaoId` INTEGER NOT NULL, `figNum` TEXT NOT NULL, `quantidade` INTEGER NOT NULL, PRIMARY KEY(`revisaoId`, `figNum`), FOREIGN KEY(`revisaoId`) REFERENCES `revisao_conjunto`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`figNum`) REFERENCES `figura`(`figNum`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "revisaoId",
+            "columnName": "revisaoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "figNum",
+            "columnName": "figNum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantidade",
+            "columnName": "quantidade",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "revisaoId",
+            "figNum"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_composicao_figura_figNum",
+            "unique": false,
+            "columnNames": [
+              "figNum"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_composicao_figura_figNum` ON `${TABLE_NAME}` (`figNum`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "revisao_conjunto",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisaoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "figura",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "figNum"
+            ],
+            "referencedColumns": [
+              "figNum"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "categoria",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `nome` TEXT NOT NULL, `nomePt` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomePt",
+            "columnName": "nomePt",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "cor",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `nome` TEXT NOT NULL, `nomePt` TEXT, `rgb` TEXT NOT NULL, `transparente` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomePt",
+            "columnName": "nomePt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rgb",
+            "columnName": "rgb",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transparente",
+            "columnName": "transparente",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "peca",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`partNum` TEXT NOT NULL, `nome` TEXT NOT NULL, `nomePt` TEXT, `categoriaId` INTEGER NOT NULL, PRIMARY KEY(`partNum`), FOREIGN KEY(`categoriaId`) REFERENCES `categoria`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "partNum",
+            "columnName": "partNum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomePt",
+            "columnName": "nomePt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoriaId",
+            "columnName": "categoriaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "partNum"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_peca_categoriaId",
+            "unique": false,
+            "columnNames": [
+              "categoriaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_peca_categoriaId` ON `${TABLE_NAME}` (`categoriaId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "categoria",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "categoriaId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "figura",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`figNum` TEXT NOT NULL, `nome` TEXT NOT NULL, `nomePt` TEXT, PRIMARY KEY(`figNum`))",
+        "fields": [
+          {
+            "fieldPath": "figNum",
+            "columnName": "figNum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nome",
+            "columnName": "nome",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomePt",
+            "columnName": "nomePt",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "figNum"
+          ]
+        }
+      },
+      {
+        "tableName": "copia",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ordem` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `id` TEXT NOT NULL, `revisaoId` INTEGER NOT NULL, `localizacao` TEXT NOT NULL, `protegida` INTEGER NOT NULL, `conferida` INTEGER NOT NULL, `criadaEm` INTEGER NOT NULL, `removidaEm` INTEGER, FOREIGN KEY(`revisaoId`) REFERENCES `revisao_conjunto`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "ordem",
+            "columnName": "ordem",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revisaoId",
+            "columnName": "revisaoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localizacao",
+            "columnName": "localizacao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "protegida",
+            "columnName": "protegida",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conferida",
+            "columnName": "conferida",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "criadaEm",
+            "columnName": "criadaEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "removidaEm",
+            "columnName": "removidaEm",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ordem"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_copia_id",
+            "unique": true,
+            "columnNames": [
+              "id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_copia_id` ON `${TABLE_NAME}` (`id`)"
+          },
+          {
+            "name": "index_copia_revisaoId",
+            "unique": false,
+            "columnNames": [
+              "revisaoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_copia_revisaoId` ON `${TABLE_NAME}` (`revisaoId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "revisao_conjunto",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisaoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "correcao",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sequencia` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `operacaoId` TEXT NOT NULL, `copiaId` TEXT NOT NULL, `perda` INTEGER NOT NULL, `motivo` TEXT NOT NULL, `estornaId` TEXT, `criadaEm` INTEGER NOT NULL, `partNum` TEXT, `corId` INTEGER, `figNum` TEXT, FOREIGN KEY(`operacaoId`) REFERENCES `operacao`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`copiaId`) REFERENCES `copia`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`estornaId`) REFERENCES `correcao`(`operacaoId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "sequencia",
+            "columnName": "sequencia",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operacaoId",
+            "columnName": "operacaoId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "copiaId",
+            "columnName": "copiaId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "perda",
+            "columnName": "perda",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motivo",
+            "columnName": "motivo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estornaId",
+            "columnName": "estornaId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "criadaEm",
+            "columnName": "criadaEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "item.partNum",
+            "columnName": "partNum",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "item.corId",
+            "columnName": "corId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "item.figNum",
+            "columnName": "figNum",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "sequencia"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_correcao_operacaoId",
+            "unique": true,
+            "columnNames": [
+              "operacaoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_correcao_operacaoId` ON `${TABLE_NAME}` (`operacaoId`)"
+          },
+          {
+            "name": "index_correcao_copiaId",
+            "unique": false,
+            "columnNames": [
+              "copiaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_correcao_copiaId` ON `${TABLE_NAME}` (`copiaId`)"
+          },
+          {
+            "name": "index_correcao_estornaId",
+            "unique": true,
+            "columnNames": [
+              "estornaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_correcao_estornaId` ON `${TABLE_NAME}` (`estornaId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "operacao",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "operacaoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "copia",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "copiaId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "correcao",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "estornaId"
+            ],
+            "referencedColumns": [
+              "operacaoId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "lote_avulso",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ordem` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `id` TEXT NOT NULL, `quantidade` INTEGER NOT NULL, `localizacao` TEXT NOT NULL, `conferido` INTEGER NOT NULL, `nomeDoItem` TEXT NOT NULL, `nomeDaCor` TEXT, `criadoEm` INTEGER NOT NULL, `removidoEm` INTEGER, `partNum` TEXT, `corId` INTEGER, `figNum` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "ordem",
+            "columnName": "ordem",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "quantidade",
+            "columnName": "quantidade",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localizacao",
+            "columnName": "localizacao",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conferido",
+            "columnName": "conferido",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomeDoItem",
+            "columnName": "nomeDoItem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomeDaCor",
+            "columnName": "nomeDaCor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "criadoEm",
+            "columnName": "criadoEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "removidoEm",
+            "columnName": "removidoEm",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "item.partNum",
+            "columnName": "partNum",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "item.corId",
+            "columnName": "corId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "item.figNum",
+            "columnName": "figNum",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ordem"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lote_avulso_id",
+            "unique": true,
+            "columnNames": [
+              "id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_lote_avulso_id` ON `${TABLE_NAME}` (`id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "operacao",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `aplicadaEm` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aplicadaEm",
+            "columnName": "aplicadaEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "favorito",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`setNum` TEXT NOT NULL, PRIMARY KEY(`setNum`))",
+        "fields": [
+          {
+            "fieldPath": "setNum",
+            "columnName": "setNum",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "setNum"
+          ]
+        }
+      },
+      {
+        "tableName": "preferencia",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`modo` TEXT NOT NULL, `ordem` TEXT NOT NULL, `ocultarCadastrados` INTEGER NOT NULL, `somenteFavoritos` INTEGER NOT NULL, `somenteConferidas` INTEGER NOT NULL, `id` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "modo",
+            "columnName": "modo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordem",
+            "columnName": "ordem",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ocultarCadastrados",
+            "columnName": "ocultarCadastrados",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "somenteFavoritos",
+            "columnName": "somenteFavoritos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "somenteConferidas",
+            "columnName": "somenteConferidas",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a302f48359c7db77f246749fbb6a67cc')"
+    ]
+  }
+}
