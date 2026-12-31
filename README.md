@@ -4,7 +4,6 @@
 
 Projeto independente de um aplicativo Android em português do Brasil. Cadastre um conjunto pelo número, mantenha as construções favoritas na estante e descubra quais outras montagens estão ao alcance. Para cada opção, veja a quantidade que falta, as cores alternativas e a caixa onde procurar.
 
-**Estado em 31/12/2026** · A versão 0.1 está implementada e compila em um APK de depuração. O motor, o conversor, a persistência e as telas passam nos testes automatizados no computador. **O uso em celular ou tablet de verdade ainda não foi testado.** Resultados e pendências em [Progresso](docs/PROGRESSO.md).
 
 ## O que já funciona
 
