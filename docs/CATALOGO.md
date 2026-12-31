@@ -60,6 +60,7 @@ Um único problema no recorte recusa o pacote inteiro. O diagnóstico cita o arq
 | Opção do conversor | Efeito |
 | --- | --- |
 | `--perfil minecraft-8` | Os oito conjuntos do recorte, com inventário versão 1 |
+| `--perfil minecraft-todos` | Tema Minecraft completo, exceções verificadas de outros temas, versão mais recente de cada inventário e expansão de pacotes compostos |
 | `--conjuntos 21137-1 21188-1` | Os códigos informados, no lugar do perfil |
 | `--versao-inventario 2` | A versão usada em todos os códigos de `--conjuntos`. Necessária quando a fonte tem mais de uma |
 | `--data-fonte 2026-12-30` | A data dos arquivos. Sem esta opção, vale a data UTC mais recente gravada nos cabeçalhos gzip. Necessária se nenhum a trouxer |
@@ -89,4 +90,35 @@ O arquivo de referência traz os hashes dos CSV compactados, oito IDs de invent�
 
 Se o hash de um arquivo mudar, registrar a diferença. Um arquivo completo pode mudar sem afetar os oito inventários. Comparar o recorte e os totais antes de propor uma nova referência. Caso faltem os dados históricos, identificar a execução como comparação com outra revisão. Nunca ajustar o motor ou atualizar valores esperados automaticamente para forçar a aprovação.
 
-Na expansão, o filtro de tema `577` sozinho deixa de fora `21102-1`, classificado sob `576` no recorte consultado. O pacote `5004192-1` contém os quatro Micro Worlds. Resolver o grafo com detecção de ciclos, limites de profundidade e multiplicidades. Contabilizar os filhos uma vez e distinguir um pacote cadastrado de cópias adicionais declaradas individualmente.
+## Perfil Minecraft completo
+
+```powershell
+python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-minecraft-completo.json --perfil minecraft-todos
+python tools/conferir_referencia.py --pacote dados/catalogo-minecraft-completo.json
+```
+
+- Identificar o tema Minecraft pelo nome e percorrer seus descendentes. O ID 576 é **LEGO Ideas and CUUSOO**, e não um segundo tema Minecraft: incluir somente o Micro World `21102-1` desse tema, não os demais sets Ideas.
+- Identificar o calendário do Advento Minecraft pelo nome (por exemplo, [21280](https://www.lego.com/en-us/service/building-instructions/21280)). Incluir as cinco entradas BrickHeadz `41612-1`, `40624-1`, `40625-1`, `40625-2` (edição assinada) e `40626-1` e a coleção `5004192-1`. Os códigos estão declarados no conversor. Não incluir cards/álbuns nem todo o tema BrickHeadz/Ideas.
+- Descobrir também coleções externas formadas **exclusivamente** por conjuntos já identificados. A seleção depende das relações em `inventory_sets`, inclusive quando um kit foi vendido dentro de um livro. Pacotes mistos não entram por inferência.
+- Escolher a maior versão de cada inventário, sem misturar versões e sem resolver ambiguidades silenciosamente. Expandir dependências recursivamente, somando o conteúdo direto e o de cada filho pela quantidade. Recusar ciclos, dependências além de 32 níveis, filhos sem conteúdo conhecido e quantidades inválidas.
+- Preservar as peças, sobressalentes e minifiguras em contagens separadas. A caixa composta é um conjunto com lista expandida, sem incluir separadamente seus filhos de fora do recorte no catálogo. Ao cadastrar a coleção, não cadastrar o pacote e seus mesmos filhos como cópias adicionais: isso duplicaria o estoque físico.
+- Não inventar peças para conjuntos ainda sem inventário detalhado. Se houver ID de inventário, o registro sem conteúdo permanece no catálogo, mas indisponível para comparação; se não houver ID, o número e os códigos omitidos aparecem no diagnóstico. A validação, o limite de 10 MiB e o contrato v1 não foram alterados.
+
+### Resultado nos arquivos de 30/12/2026
+
+| Métrica | Resultado |
+| --- | ---: |
+| Registros identificados com ID de inventário | 232 |
+| Com peças ou minifiguras | 222 |
+| Sem conteúdo detalhado | 10 |
+| Peças distintas | 871 |
+| Cores distintas | 64 |
+| Minifiguras distintas | 295 |
+| Tamanho JSON | 1.407.935 bytes |
+| Casos de referência reproduzidos | 10/10 |
+| Inventários conferidos contra os CSVs, incluindo agregações dos 10 pacotes compostos | 232/232 |
+| Testes Python (com pacote de referência gerado) | 117/117 |
+
+O catalogId gerado foi `3d1972908d22deaf30e4e541ee281825f0522d7a5697d8caba723ea9e3270e70`. A geração foi executada com os dez CSVs fornecidos pelo proprietário do projeto.
+
+Os registros sem conteúdo incluem os nove sets de 2027 já cadastrados na fonte e `L0002255-1` (2026). O catálogo é um recorte de tudo que a fonte disponibiliza nesta data, não uma alegação de que todos os lançamentos futuros já têm inventário. Nenhuma base integral ou JSON real novo é publicado nesta revisão.

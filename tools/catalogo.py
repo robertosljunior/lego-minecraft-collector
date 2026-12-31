@@ -64,6 +64,15 @@ COLUNAS = {
 
 ARQUIVO_DE_NOMES = Path(__file__).resolve().parent / "nomes_pt_br.json"
 
+# Conjuntos Minecraft oficiais classificados em outros temas pelo Rebrickable.
+# 576 é LEGO Ideas/CUUSOO inteiro e NÃO deve ser tratado como tema Minecraft.
+MINECRAFT_FORA_DO_TEMA = {
+    "21102-1",  # CUUSOO: o primeiro Micro World
+    "41612-1", "40624-1", "40625-1", "40625-2", "40626-1",  # BrickHeadz e edição assinada
+    "5004192-1",  # coleção dos quatro Micro Worlds (mesmo se mudar de tema)
+}
+
+
 
 @dataclass(frozen=True)
 class Perfil:
@@ -263,14 +272,17 @@ class Fonte:
         self._instantes: list[int] = []
         self.hashes: dict[str, str] = {}
 
-    def selecionar(self, arquivo: str, procurados: Collection[str]) -> list[Linha]:
+    def selecionar(
+        self, arquivo: str, procurados: Collection[str] | None,
+        *, colunas: tuple[str, ...] | None = None,
+    ) -> list[Linha]:
         """Percorre o arquivo inteiro uma vez e guarda só as linhas do recorte."""
         try:
             with open(self._pasta / arquivo, "rb") as compactado:
                 self.hashes[arquivo] = hashlib.file_digest(compactado, "sha256").hexdigest()
                 compactado.seek(0)
                 with gzip.GzipFile(fileobj=compactado, mode="rb") as descompactado:
-                    linhas = self._filtrar(arquivo, descompactado, procurados)
+                    linhas = self._filtrar(arquivo, descompactado, procurados, colunas)
                     self._instantes.append(int(descompactado.mtime or 0))
                     return linhas
         except LinhaRejeitada:
@@ -284,11 +296,14 @@ class Fonte:
         except OSError as erro:
             raise ErroDeCatalogo(f"{arquivo}: não foi possível ler. {motivo(erro)}") from erro
 
-    def _filtrar(self, arquivo: str, descompactado: gzip.GzipFile, procurados: Collection[str]) -> list[Linha]:
+    def _filtrar(
+        self, arquivo: str, descompactado: gzip.GzipFile, procurados: Collection[str] | None,
+        colunas: tuple[str, ...] | None = None,
+    ) -> list[Linha]:
         limitado = io.BufferedReader(ConteudoLimitado(descompactado, self._limites.bytes_descompactados), 1024 * 1024)
         # utf-8-sig aceita também um arquivo regravado por planilha, que ganha BOM.
         leitor = csv.reader(io.TextIOWrapper(limitado, encoding="utf-8-sig", newline=""), strict=True)
-        colunas = COLUNAS[arquivo]
+        colunas = colunas or COLUNAS[arquivo]
         selecionadas = []
         try:
             cabecalho = next(leitor, [])
@@ -305,7 +320,7 @@ class Fonte:
                     raise Linha(arquivo, leitor.line_num, {}).rejeitar(
                         f"tem {len(campos)} campos, mas o cabeçalho tem {len(cabecalho)}."
                     )
-                if campos[posicoes[0]] in procurados:
+                if procurados is None or campos[posicoes[0]] in procurados:
                     usados = {coluna: campos[posicao] for coluna, posicao in zip(colunas, posicoes)}
                     selecionadas.append(Linha(arquivo, leitor.line_num, usados))
         except csv.Error as erro:
@@ -439,6 +454,7 @@ class Ficha:
     rejeitadas: int = 0
     conflitos: int = 0
     problemas: list[str] = field(default_factory=list)
+    agregadas_diretas: int | None = None
 
     @contextmanager
     def lendo_linha(self) -> Iterator[None]:
@@ -470,6 +486,8 @@ class Ficha:
     @property
     def agregadas(self) -> int:
         """Linhas que se somaram a outra de mesma identidade."""
+        if self.agregadas_diretas is not None:
+            return self.agregadas_diretas
         return self.lidas - self.rejeitadas - self.conflitos - len(self.itens) - len(self.figuras)
 
     def para_pacote(self) -> dict:
@@ -502,13 +520,21 @@ def converter(
     fonte: Fonte,
     nomes: Nomes,
     conjuntos: Iterable[str],
-    versao: int | None = None,
+    versao: int | str | None = None,
     data_da_fonte: str | None = None,
+    *, expandir_compostos: bool = False,
 ) -> tuple[dict, list[Ficha]]:
     """Monta o pacote em memória e a ficha de cada conjunto. Qualquer problema recusa o pacote inteiro."""
-    fichas = localizar_conjuntos(fonte, sorted(set(conjuntos)), versao)
+    escolhidos = set(conjuntos)
+    fichas = localizar_conjuntos(fonte, sorted(escolhidos), versao)
+    dependencias: dict[str, Counter[str]] = {}
+    if expandir_compostos:
+        fichas, dependencias = localizar_dependencias(fonte, fichas, versao)
     por_inventario = {str(ficha.inventario_id): ficha for ficha in fichas}
-    recusar_compostos(fonte, por_inventario)
+    if len(por_inventario) != len(fichas):
+        raise Conflito("dois conjuntos compartilham o mesmo identificador de inventário.")
+    if not expandir_compostos:
+        recusar_compostos(fonte, por_inventario)
 
     linhas_de_pecas = fonte.selecionar("inventory_parts.csv.gz", por_inventario)
     linhas_de_figuras = fonte.selecionar("inventory_minifigs.csv.gz", por_inventario)
@@ -542,6 +568,9 @@ def converter(
             figura = figuras.buscar(linha.codigo("fig_num"), linha)
             ficha.somar(ficha.figuras, figura["figNum"], linha)
     recusar_problemas(fichas)
+    if expandir_compostos:
+        expandir_fichas(fichas, dependencias)
+    fichas = [ficha for ficha in fichas if ficha.set_num in escolhidos]
 
     pacote = {
         "schemaVersion": ESQUEMA,
@@ -592,7 +621,7 @@ def ler_cor(linha: Linha) -> dict:
     }
 
 
-def localizar_conjuntos(fonte: Fonte, set_nums: list[str], versao: int | None) -> list[Ficha]:
+def localizar_conjuntos(fonte: Fonte, set_nums: list[str], versao: int | str | None) -> list[Ficha]:
     conjuntos = Cadastro(fonte, "sets.csv.gz", "conjunto", set_nums, ler_conjunto)
     ausentes = [set_num for set_num in set_nums if set_num not in conjuntos.registros]
     if ausentes:
@@ -623,11 +652,13 @@ def localizar_conjuntos(fonte: Fonte, set_nums: list[str], versao: int | None) -
     return fichas
 
 
-def escolher_inventario(por_versao: dict[int, set[int]], versao: int | None) -> tuple[int, int]:
-    """Devolve a versão e o identificador do inventário. Nunca escolhe por conta própria entre várias versões."""
+def escolher_inventario(por_versao: dict[int, set[int]], versao: int | str | None) -> tuple[int, int]:
+    """Devolve a versão e o ID do inventário; só escolhe a mais recente por opção explícita."""
     if not por_versao:
         raise ErroDeCatalogo("não há inventário na fonte.")
     existentes = enumerar(sorted(por_versao))
+    if versao == "mais-recente":
+        versao = max(por_versao)
     if versao is None:
         if len(por_versao) > 1:
             raise ErroDeCatalogo(f"há as versões de inventário {existentes}. Escolha com --versao-inventario.")
@@ -648,6 +679,138 @@ def recusar_compostos(fonte: Fonte, por_inventario: dict[str, Ficha]) -> None:
             "pacotes que reúnem outros conjuntos ainda não são aceitos. Escolha os conjuntos separados.",
             [f"{set_num}: contém {enumerar(sorted(filhos))}" for set_num, filhos in sorted(contidos.items())],
         )
+
+
+
+def descobrir_minecraft(fonte: Fonte) -> tuple[list[str], list[str]]:
+    """Descobre temas, descendentes e coleções compostas exclusivamente por kits Minecraft.
+
+    Retorna os códigos com inventário e os códigos encontrados sem inventário.
+    Não filtra por ano, faixa numérica ou quantidade de peças.
+    """
+    temas = fonte.selecionar("themes.csv.gz", None, colunas=("id", "name", "parent_id"))
+    pais = {}
+    raizes = set()
+    for linha in temas:
+        tema = linha.inteiro("id")
+        pai = linha.inteiro("parent_id") if linha["parent_id"] else None
+        if tema in pais and pais[tema] != pai:
+            raise Conflito(f"tema {tema} tem dois pais.")
+        pais[tema] = pai
+        if "minecraft" in linha.nome("name").casefold():
+            raizes.add(tema)
+    if not raizes:
+        raise ErroDeCatalogo("nenhum tema Minecraft encontrado.")
+    # Fechamento por descendentes, independente de profundidade e numeração.
+    temas_minecraft = set(raizes)
+    while True:
+        novos = {tema for tema, pai in pais.items() if pai in temas_minecraft} - temas_minecraft
+        if not novos:
+            break
+        temas_minecraft.update(novos)
+
+    conjuntos = {}
+    minecraft = set()
+    for linha in fonte.selecionar("sets.csv.gz", None):
+        codigo = linha.codigo("set_num")
+        tema = linha.inteiro("theme_id")
+        if codigo in conjuntos and conjuntos[codigo] != tema:
+            raise Conflito(f"conjunto {codigo} tem dois temas.")
+        conjuntos[codigo] = tema
+        nome = linha.nome("name").casefold()
+        if (tema in temas_minecraft or codigo in MINECRAFT_FORA_DO_TEMA
+            or ("minecraft" in nome and "advent calendar" in nome)):
+            minecraft.add(codigo)
+    if not minecraft:
+        raise ErroDeCatalogo("nenhum conjunto Minecraft encontrado nos temas selecionados.")
+
+    # Coleções de kits podem estar classificadas em outro tema. Considere a versão
+    # mais recente de cada inventário e inclua somente coleções com todos os filhos Minecraft.
+    versoes = defaultdict(lambda: defaultdict(set))
+    for linha in fonte.selecionar("inventories.csv.gz", None):
+        versoes[linha.codigo("set_num")][linha.inteiro("version", 1)].add(linha.inteiro("id", 1))
+    por_id = {}
+    for codigo, inventarios in versoes.items():
+        ids = inventarios[max(inventarios)]
+        if codigo in conjuntos and len(ids) == 1:
+            inventario = next(iter(ids))
+            if inventario in por_id and por_id[inventario] != codigo:
+                raise Conflito(f"inventário {inventario} está associado a dois conjuntos.")
+            por_id[inventario] = codigo
+
+    colecoes = defaultdict(set)
+    for linha in fonte.selecionar("inventory_sets.csv.gz", None):
+        pai = por_id.get(linha.inteiro("inventory_id", 1))
+        if pai is not None:
+            colecoes[pai].add(linha.codigo("set_num"))
+    while True:
+        novos = {pai for pai, filhos in colecoes.items() if filhos and filhos <= minecraft} - minecraft
+        if not novos:
+            break
+        minecraft.update(novos)
+
+    return sorted(codigo for codigo in minecraft if codigo in versoes), sorted(minecraft - versoes.keys())
+
+
+def localizar_dependencias(
+    fonte: Fonte, fichas: list[Ficha], versao: int | str | None,
+) -> tuple[list[Ficha], dict[str, Counter[str]]]:
+    """Resolve todas as dependências antes de selecionar peças/figuras uma única vez."""
+    filhos_por_id = defaultdict(Counter)
+    for linha in fonte.selecionar(
+        "inventory_sets.csv.gz", None, colunas=("inventory_id", "set_num", "quantity")
+    ):
+        inventario = linha.inteiro("inventory_id", 1)
+        filho = linha.codigo("set_num")
+        quantidade = linha.inteiro("quantity", 1, MAX_QUANTIDADE)
+        filhos_por_id[inventario][filho] += quantidade
+        if filhos_por_id[inventario][filho] > MAX_QUANTIDADE:
+            raise linha.rejeitar("multiplicidade de subconjunto excede o limite.")
+    por_codigo = {ficha.set_num: ficha for ficha in fichas}
+    dependencias = {}
+    pendentes = list(fichas)
+    for _ in range(32):
+        novos = set()
+        for ficha in pendentes:
+            filhos = filhos_por_id.get(ficha.inventario_id, Counter())
+            dependencias[ficha.set_num] = filhos
+            novos.update(set(filhos) - por_codigo.keys())
+        if not novos:
+            return list(por_codigo.values()), dependencias
+        pendentes = localizar_conjuntos(fonte, sorted(novos), versao)
+        por_codigo.update({ficha.set_num: ficha for ficha in pendentes})
+    raise ErroDeCatalogo("dependências entre conjuntos excedem 32 níveis.")
+
+
+def expandir_fichas(fichas: list[Ficha], dependencias: dict[str, Counter[str]]) -> None:
+    """Soma inventários dos filhos com multiplicidade e mantém extras e figuras separados."""
+    por_codigo = {ficha.set_num: ficha for ficha in fichas}
+    completos = set()
+
+    def visitar(codigo: str, caminho: tuple[str, ...] = ()) -> Ficha:
+        if codigo in caminho:
+            raise ErroDeCatalogo("ciclo de subconjuntos: " + " -> ".join((*caminho, codigo)))
+        if len(caminho) >= 32:
+            raise ErroDeCatalogo("dependências entre conjuntos excedem 32 níveis.")
+        ficha = por_codigo[codigo]
+        if codigo in completos:
+            return ficha
+        ficha.agregadas_diretas = ficha.agregadas
+        for filho, quantidade in dependencias.get(codigo, {}).items():
+            f = visitar(filho, (*caminho, codigo))
+            if not f.itens and not f.figuras:
+                raise ErroDeCatalogo(f"{codigo}: subconjunto {filho} sem conteúdo conhecido; pacote parcial recusado.")
+            for origem, destino in ((f.itens, ficha.itens), (f.figuras, ficha.figuras)):
+                for chave, unidades in origem.items():
+                    total = destino[chave] + unidades * quantidade
+                    if total > MAX_QUANTIDADE:
+                        raise ErroDeCatalogo(f"{codigo}: quantidade de {chave} excede o limite.")
+                    destino[chave] = total
+        completos.add(codigo)
+        return ficha
+
+    for codigo in por_codigo:
+        visitar(codigo)
 
 
 def recusar_problemas(fichas: list[Ficha]) -> None:
@@ -930,8 +1093,19 @@ def main(argumentos: list[str] | None = None) -> int:
     inicio = time.perf_counter()
     print(f"Lendo {opcoes.entrada}...", flush=True)
     try:
+        fonte = Fonte(opcoes.entrada)
+        ausentes = []
+        if opcoes.perfil == "minecraft-todos":
+            opcoes.conjuntos, ausentes = descobrir_minecraft(fonte)
+            print(f"Conjuntos encontrados: {len(opcoes.conjuntos) + len(ausentes)}; com inventário: {len(opcoes.conjuntos)}.")
+            if ausentes:
+                print("Sem inventário na fonte (não entram no JSON): " + ", ".join(ausentes))
+            if not opcoes.conjuntos:
+                raise ErroDeCatalogo("nenhum conjunto Minecraft com inventário.")
+            opcoes.versao_inventario = "mais-recente"
         pacote, fichas = converter(
-            Fonte(opcoes.entrada), Nomes.ler(), opcoes.conjuntos, opcoes.versao_inventario, opcoes.data_fonte
+            fonte, Nomes.ler(), opcoes.conjuntos, opcoes.versao_inventario, opcoes.data_fonte,
+            expandir_compostos=opcoes.perfil == "minecraft-todos",
         )
         tamanho = gravar(pacote, opcoes.saida)
     except ErroDeCatalogo as erro:
@@ -985,7 +1159,7 @@ def interpretar(argumentos: list[str] | None) -> argparse.Namespace:
     analisador.add_argument("--entrada", type=Path, required=True, metavar="PASTA", help="pasta com os .csv.gz")
     analisador.add_argument("--saida", type=Path, required=True, metavar="ARQUIVO", help="pacote JSON a gravar")
     escolha = analisador.add_mutually_exclusive_group(required=True)
-    escolha.add_argument("--perfil", choices=sorted(PERFIS), help="lista pronta de conjuntos, com versão de inventário")
+    escolha.add_argument("--perfil", choices=sorted([*PERFIS, "minecraft-todos"]), help="recorte de referência ou tema completo Minecraft")
     escolha.add_argument("--conjuntos", nargs="+", metavar="CODIGO", help="códigos com a edição, como 21137-1")
     analisador.add_argument(
         "--versao-inventario", type=versao, metavar="N", help="versão a usar em todos os conjuntos escolhidos"
@@ -997,8 +1171,9 @@ def interpretar(argumentos: list[str] | None) -> argparse.Namespace:
     if opcoes.perfil:
         if opcoes.versao_inventario is not None:
             analisador.error("--versao-inventario não pode ser usada junto com --perfil, que já fixa a versão")
-        opcoes.conjuntos = PERFIS[opcoes.perfil].conjuntos
-        opcoes.versao_inventario = PERFIS[opcoes.perfil].versao
+        if opcoes.perfil in PERFIS:
+            opcoes.conjuntos = PERFIS[opcoes.perfil].conjuntos
+            opcoes.versao_inventario = PERFIS[opcoes.perfil].versao
     return opcoes
 
 

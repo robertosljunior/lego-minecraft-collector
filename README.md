@@ -66,14 +66,16 @@ O APK fica em `app\build\outputs\apk\debug\app-debug.apk`. A assinatura é de de
 Para conhecer o aplicativo não é preciso baixar nada. Na tela inicial, toque em **Experimentar com exemplos**. Para comparar conjuntos reais, prepare um pacote no computador uma vez.
 
 1. Baixe para `dados\brutos` os arquivos listados em [Catálogo](docs/CATALOGO.md), sem renomear nem descompactar. A pasta fica fora do Git.
-2. Gere e confira o pacote. O perfil `minecraft-8` contém os oito conjuntos da tabela acima.
+2. Gere o catálogo completo. O perfil `minecraft-todos` descobre os temas Minecraft e conjuntos oficiais em outros temas, incluindo Micro Worlds, BrickHeadz, calendário do Advento e pacotes compostos. Na base de 30/12/2026, foram encontrados 232 registros (222 com conteúdo de peças ou figuras e 10 ainda sem inventário detalhado).
 
    ```powershell
-   python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-v1.json --perfil minecraft-8
-   python tools/conferir_referencia.py
+   python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-minecraft-completo.json --perfil minecraft-todos
+   python tools/conferir_referencia.py --pacote dados/catalogo-minecraft-completo.json
    ```
 
-3. Copie `dados\catalogo-v1.json` para o aparelho e, no app, toque em **Importar catálogo**.
+   O perfil `minecraft-8` continua disponível para reproduzir a referência histórica com a versão 1 dos inventários. O pacote completo fica local, conforme as regras de fonte em [Catálogo](docs/CATALOGO.md).
+
+3. Copie `dados\catalogo-minecraft-completo.json` para o aparelho e, no app, toque em **Importar catálogo**.
 
 A coleção pessoal começa vazia. A etapa seguinte do [plano](docs/PLANO.md) organiza a separação física das peças.
 
