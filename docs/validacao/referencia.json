@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "source": "https://rebrickable.com/downloads/",
+  "consultedLocalDate": "2026-12-30",
+  "policy": "DIRECT_PARTS_FIGURES_SEPARATE_V1",
+  "inventoryVersion": 1,
+  "inventoryId": {
+    "21128-1": 6236,
+    "21113-1": 6539,
+    "21133-1": 17068,
+    "21137-1": 19076,
+    "21136-1": 19201,
+    "21169-1": 87826,
+    "21188-1": 135595,
+    "21262-1": 223321
+  },
+  "gzSha256": {
+    "colors.csv.gz": "1bf7d02539cf72fb86ed058477308ae8b6734c3801d0f1d6fb459c4f65983ecc",
+    "inventories.csv.gz": "c201ad1fc3aa9e51cbc0cd11d15e06e1ef011b49a3cf93a2761309b1df65d006",
+    "inventory_minifigs.csv.gz": "15352ff7067bd486a4763d4d369789a74884e76ba84c3bd29e035f0438be3f0d",
+    "inventory_parts.csv.gz": "3464d7e350e0e325e6ac07b2e36ead493d474f2731d1032c7df57b5d06d8c47d",
+    "inventory_sets.csv.gz": "8b1f4c7d6353f605e3e29ca28b2d866227d50fff90a6146c15d694063c737646",
+    "minifigs.csv.gz": "aa3d13eef6ad9088471441434d47da5a958c078df49d288e5ba4a00c530fcc4e",
+    "part_categories.csv.gz": "a9bb24356d9a76370b7eb79e0f8e4c505e03a396262e9d237021a6f8c3756a16",
+    "parts.csv.gz": "31d4ec835b04169f60e9a38bf7ec6f90dbc944aebe21f52d4c644a480c986f4f",
+    "sets.csv.gz": "8d337de7b15ae3696662b09f165c103e0ec4663b6a2d115a858e137ed1d73368",
+    "themes.csv.gz": "9ec4d9a3e5ed1598c1c8d648b5000d555196091cc0023200594c8e67b6365c29"
+  },
+  "cases": [
+    {
+      "available": [
+        "21137-1",
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21113-1",
+      "required": 243,
+      "matchedExact": 220,
+      "missingExact": 23,
+      "missingExactKeys": 14,
+      "matchedAnyColor": 237,
+      "missingAnyColor": 6,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21137-1",
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21169-1",
+      "required": 524,
+      "matchedExact": 349,
+      "missingExact": 175,
+      "missingExactKeys": 81,
+      "matchedAnyColor": 470,
+      "missingAnyColor": 54,
+      "requiredFigures": 4,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21137-1",
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21133-1",
+      "required": 495,
+      "matchedExact": 297,
+      "missingExact": 198,
+      "missingExactKeys": 64,
+      "matchedAnyColor": 438,
+      "missingAnyColor": 57,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21137-1",
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21128-1",
+      "required": 1528,
+      "matchedExact": 747,
+      "missingExact": 781,
+      "missingExactKeys": 105,
+      "matchedAnyColor": 1318,
+      "missingAnyColor": 210,
+      "requiredFigures": 9,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21137-1",
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21136-1",
+      "required": 1114,
+      "matchedExact": 166,
+      "missingExact": 948,
+      "missingExactKeys": 147,
+      "matchedAnyColor": 890,
+      "missingAnyColor": 224,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21113-1",
+      "required": 243,
+      "matchedExact": 114,
+      "missingExact": 129,
+      "missingExactKeys": 41,
+      "matchedAnyColor": 214,
+      "missingAnyColor": 29,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21169-1",
+      "required": 524,
+      "matchedExact": 192,
+      "missingExact": 332,
+      "missingExactKeys": 119,
+      "matchedAnyColor": 382,
+      "missingAnyColor": 142,
+      "requiredFigures": 4,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21133-1",
+      "required": 495,
+      "matchedExact": 159,
+      "missingExact": 336,
+      "missingExactKeys": 90,
+      "matchedAnyColor": 370,
+      "missingAnyColor": 125,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21128-1",
+      "required": 1528,
+      "matchedExact": 359,
+      "missingExact": 1169,
+      "missingExactKeys": 143,
+      "matchedAnyColor": 927,
+      "missingAnyColor": 601,
+      "requiredFigures": 9,
+      "matchedFigures": 0
+    },
+    {
+      "available": [
+        "21188-1",
+        "21262-1"
+      ],
+      "target": "21136-1",
+      "required": 1114,
+      "matchedExact": 115,
+      "missingExact": 999,
+      "missingExactKeys": 161,
+      "matchedAnyColor": 664,
+      "missingAnyColor": 450,
+      "requiredFigures": 2,
+      "matchedFigures": 0
+    }
+  ]
+}
