@@ -1,0 +1,71 @@
+# Catálogo e reprodução dos resultados
+
+[Plano](PLANO.md) · [Referência em JSON](validacao/referencia.json) · [Motor](MOTOR.md)
+
+## Fontes e limites
+
+Usar os [arquivos CSV do Rebrickable](https://rebrickable.com/downloads/) para o recorte pessoal. Consultar os [termos da fonte](https://rebrickable.com/terms/) antes de distribuir dados ou imagens. O repositório guarda métricas agregadas, identificadores, hashes e exemplos sintéticos. O MVP deve funcionar com um pacote preparado localmente pelo usuário. Não publicar o pacote gerado, os arquivos brutos, fotos, manuais ou credenciais.
+
+Os [manuais oficiais](https://www.lego.com/pt-br/service/building-instructions) ajudam a confirmar número, título em português e total de caixa. Referenciar a página de cada produto por link externo. O catálogo de peças usa os identificadores da origem. Não presumir equivalência com o número de elemento LEGO, o identificador da BrickLink ou o código de barras.
+
+## Recorte inicial verificável
+
+Inventários de versão 1 consultados em 30/12/2026. O recorte foi deliberadamente limitado a modelos sem subconjuntos e com descrição de peças e minifiguras suficiente para o teste.
+
+| Código | Inventário | Papel na simulação | Peças diretas | Extras excluídos | Figuras inteiras | Total declarado na caixa |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 21137-1 | 19076 | Origem | 2.822 | 52 | 6 | 2.863 |
+| 21188-1 | 135595 | Origem | 1.233 | 37 | 6 | 1.252 |
+| 21262-1 | 223321 | Origem | 451 | 0 | 3 | 462 |
+| 21113-1 | 6539 | Alvo | 243 | 11 | 2 | 249 |
+| 21169-1 | 87826 | Alvo | 524 | 22 | 4 | 542 |
+| 21133-1 | 17068 | Alvo | 495 | 0 | 2 | 502 |
+| 21128-1 | 6236 | Alvo | 1.528 | 0 | 9 | 1.600 |
+| 21136-1 | 19201 | Alvo | 1.114 | 0 | 2 | 1.122 |
+
+**Por que 495 peças e duas figuras em uma caixa de 502?** Neste recorte, expandir as duas figuras de 21133 resulta em sete componentes. A política `DIRECT_PARTS_FIGURES_SEPARATE_V1` preserva essas figuras como unidades inteiras e compara as 495 peças diretas. Não somar os componentes à figura montada. Evitar usar `sets.num_parts` como denominador.
+
+## Conversor local proposto
+
+Entregar em P0 uma ferramenta pequena em Python 3 com biblioteca padrão. Deve consumir arquivos locais, funcionar sem conta e produzir um JSON compacto, legível no Android pelo seletor de documentos. Uma pessoa prepara o pacote no computador uma vez. Depois pode copiá-lo para o aparelho. Em máquinas com pouco espaço, ler os arquivos compactados em fluxo e eliminar a necessidade de um banco global.
+
+| Arquivo disponibilizado pela fonte | Uso |
+| --- | --- |
+| [sets](https://cdn.rebrickable.com/media/downloads/sets.csv.gz) e [themes](https://cdn.rebrickable.com/media/downloads/themes.csv.gz) | Identidade, nome original, ano, tema e total declarado |
+| [inventories](https://cdn.rebrickable.com/media/downloads/inventories.csv.gz) | Relação `set_num → version → id` |
+| [inventory_parts](https://cdn.rebrickable.com/media/downloads/inventory_parts.csv.gz) | `inventory_id, part_num, color_id, quantity, is_spare` |
+| [parts](https://cdn.rebrickable.com/media/downloads/parts.csv.gz), [part_categories](https://cdn.rebrickable.com/media/downloads/part_categories.csv.gz) e [colors](https://cdn.rebrickable.com/media/downloads/colors.csv.gz) | Descrição, categoria, cor, RGB e transparência |
+| [inventory_minifigs](https://cdn.rebrickable.com/media/downloads/inventory_minifigs.csv.gz) e [minifigs](https://cdn.rebrickable.com/media/downloads/minifigs.csv.gz) | Quantidade e identidade de cada figura |
+| [inventory_sets](https://cdn.rebrickable.com/media/downloads/inventory_sets.csv.gz) | Identificação de pacotes que exigem expansão |
+
+Sequência de processamento definida para a primeira entrega.
+
+1. Ler `.csv.gz` com parser CSV real, cabeçalho, UTF-8 e suporte a aspas, vírgulas e campos vazios. Validar colunas por nome. Calcular SHA-256 de cada arquivo de entrada. Limitar tamanho processado e contagem de linhas.
+2. Selecionar os oito `set_num` e sua versão de inventário. Preservar `-1` do conjunto. A edição no código e a versão da lista de peças são campos distintos. Não concatenar versões. Em caso de ambiguidade pedir uma política explícita ou rejeitar com diagnóstico.
+3. Verificar dependências em `inventory_sets`. Recusar comparação parcial para um pacote composto. Para os demais, selecionar peças e figuras pelos IDs de inventário. Processar `inventory_parts` uma única vez, mantendo apenas as linhas do recorte.
+4. Converter `True` e `False` de forma explícita. Agregar as linhas com a mesma identidade, mantendo extras separados. Validar quantidades positivas, figuras e referências a peças, cores e categorias. Manter nomes originais e aliases PT-BR opcionais.
+5. Gravar identidades, nomes, quantidades, procedência e totais de conferência. Ordenar arrays por chaves estáveis. Criar arquivo temporário, validar por nova leitura e só então mover para o destino. Evitar URLs de imagens, caminhos locais e dados da coleção.
+6. Emitir um diagnóstico por conjunto com quantidade de peças diretas, extras, figuras, linhas rejeitadas e conflitos. Nunca substituir uma ausência por um inventário inventado.
+
+A interface prevista do conversor é `python tools/catalogo.py --entrada dados/brutos --saida dados/catalogo-v1.json --perfil minecraft-8`. Entregar também um teste offline que gere os CSV mínimos em pasta temporária, inclusive com vírgula em uma descrição. O comando é uma especificação para a implementação futura.
+
+## Contrato de importação no Android
+
+| Seção do pacote | Campos indispensáveis |
+| --- | --- |
+| Metadados | `schemaVersion`, `source`, `sourceDate`, `policy`, `sourceHashes`, `catalogId` |
+| Catálogo auxiliar | `parts` com código, nome e categoria, `colors` com ID, nome, RGB e transparência, `figures` com ID e nome |
+| Conjuntos | `setNum`, `name`, `year`, `themeId`, `declaredParts`, `inventoryId` e `inventoryVersion` |
+| Conteúdo por conjunto | `parts` com `partNum, colorId, quantity, isSpare` e `figures` com `figNum, quantity` |
+
+Derivar `catalogId` do conteúdo normalizado em ordem estável, excluindo o próprio ID e a hora de geração. Validar o identificador no aparelho. Tratar a entrada como dados não confiáveis. Limitar o pacote inicial a 10 MiB e rejeitar versões desconhecidas, chaves duplicadas após normalização, referências quebradas, quantidades absurdas e conteúdo incompleto. Informar o primeiro erro e preservar o catálogo anterior. Importar o mesmo pacote duas vezes deve ser uma operação sem efeito na segunda vez.
+
+Separar **catálogo disponível** de **coleção possuída**. Ao importar nova revisão, preservar as linhas antigas ainda referenciadas por cópias, perdas ou sessões. Uma atualização exige prévia do que mudaria para migrar uma cópia. Até lá, ela continua vinculada à revisão original.
+
+## Reprodução e evolução
+
+O arquivo de referência traz os hashes dos CSV compactados, oito IDs de inventário e dez resultados. O cenário A libera as três origens. O cenário B mantém 21137 protegido. Para cada alvo, conferir quantidades exatas, chaves faltantes, cores livres e figuras. Os resultados foram conferidos com contagens em memória e agregações SQL independentes.
+
+Se o hash de um arquivo mudar, registrar a diferença. Um arquivo completo pode mudar sem afetar os oito inventários. Comparar o recorte e os totais antes de propor uma nova referência. Caso faltem os dados históricos, identificar a execução como comparação com outra revisão. Nunca ajustar o motor ou atualizar valores esperados automaticamente para forçar a aprovação.
+
+Na expansão, o filtro de tema `577` sozinho deixa de fora `21102-1`, classificado sob `576` no recorte consultado. O pacote `5004192-1` contém os quatro Micro Worlds. Resolver o grafo com detecção de ciclos, limites de profundidade e multiplicidades. Contabilizar os filhos uma vez e distinguir um pacote cadastrado de cópias adicionais declaradas individualmente.

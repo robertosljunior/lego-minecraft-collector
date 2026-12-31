@@ -1,0 +1,15 @@
+{
+  "ultracode": true,
+  "workflowSizeGuideline": "small",
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(gradle --version)",
+      "Bash(python --version)",
+      "Bash(gradle wrapper)",
+      "Bash(./gradlew :core:test)",
+      "Bash(./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug)",
+      "Bash(python -m unittest discover -s tools/tests)"
+    ]
+  }
+}

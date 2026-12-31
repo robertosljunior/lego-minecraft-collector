@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "policy": "DIRECT_PARTS_FIGURES_SEPARATE_V1",
+  "units": {
+    "part": "[partNum, colorId, quantity]",
+    "figure": "[figNum, quantity]"
+  },
+  "catalog": [
+    {
+      "id": "DEMO-A",
+      "name": "Torre de vigia",
+      "parts": [
+        ["3001", 4, 3],
+        ["3020", 0, 1]
+      ],
+      "spares": [
+        ["3001", 1, 1]
+      ],
+      "figures": [
+        ["DEMO-F", 1]
+      ]
+    },
+    {
+      "id": "DEMO-B",
+      "name": "Ponte pequena",
+      "parts": [
+        ["3001", 4, 2],
+        ["3001", 1, 2],
+        ["3020", 0, 1]
+      ],
+      "spares": [
+        ["3020", 0, 2]
+      ],
+      "figures": [
+        ["DEMO-F", 2]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "demo-a-para-b",
+      "availableParts": [
+        ["3001", 4, 3],
+        ["3020", 0, 1]
+      ],
+      "requiredParts": [
+        ["3001", 4, 2],
+        ["3001", 1, 2],
+        ["3020", 0, 1]
+      ],
+      "availableFigures": [
+        ["DEMO-F", 1]
+      ],
+      "requiredFigures": [
+        ["DEMO-F", 2]
+      ],
+      "expected": {
+        "required": 5,
+        "matchedExact": 3,
+        "missingExact": 2,
+        "missingExactKeys": 1,
+        "matchedAnyColor": 4,
+        "missingAnyColor": 1,
+        "requiredFigures": 2,
+        "matchedFigures": 1
+      }
+    },
+    {
+      "id": "uma-sobra-duas-demandas",
+      "availableParts": [
+        ["3001", 4, 3]
+      ],
+      "requiredParts": [
+        ["3001", 4, 2],
+        ["3001", 1, 2]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 4,
+        "matchedExact": 2,
+        "missingExact": 2,
+        "missingExactKeys": 1,
+        "matchedAnyColor": 3,
+        "missingAnyColor": 1,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    },
+    {
+      "id": "prioridade-da-cor-exata",
+      "availableParts": [
+        ["3001", 4, 1],
+        ["3001", 14, 1]
+      ],
+      "requiredParts": [
+        ["3001", 1, 1],
+        ["3001", 4, 1]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 2,
+        "matchedExact": 1,
+        "missingExact": 1,
+        "missingExactKeys": 1,
+        "matchedAnyColor": 2,
+        "missingAnyColor": 0,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    },
+    {
+      "id": "cor-zero-e-repeticoes",
+      "availableParts": [
+        ["3020", 0, 2],
+        ["3020", 0, 1]
+      ],
+      "requiredParts": [
+        ["3020", 0, 3],
+        ["3020", 0, 1]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 4,
+        "matchedExact": 3,
+        "missingExact": 1,
+        "missingExactKeys": 1,
+        "matchedAnyColor": 3,
+        "missingAnyColor": 1,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    },
+    {
+      "id": "variantes-distintas",
+      "availableParts": [
+        ["3068b", 71, 4],
+        ["003001", 4, 1]
+      ],
+      "requiredParts": [
+        ["3068bpr0001", 71, 2],
+        ["3001", 4, 1]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 3,
+        "matchedExact": 0,
+        "missingExact": 3,
+        "missingExactKeys": 2,
+        "matchedAnyColor": 0,
+        "missingAnyColor": 3,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    },
+    {
+      "id": "estoque-vazio",
+      "availableParts": [],
+      "requiredParts": [
+        ["3001", 4, 4],
+        ["3020", 0, 1]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 5,
+        "matchedExact": 0,
+        "missingExact": 5,
+        "missingExactKeys": 2,
+        "matchedAnyColor": 0,
+        "missingAnyColor": 5,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    },
+    {
+      "id": "pecas-prontas-figuras-incompletas",
+      "availableParts": [
+        ["3020", 0, 2]
+      ],
+      "requiredParts": [
+        ["3020", 0, 1]
+      ],
+      "availableFigures": [
+        ["DEMO-F", 1],
+        ["DEMO-G", 3]
+      ],
+      "requiredFigures": [
+        ["DEMO-F", 2]
+      ],
+      "expected": {
+        "required": 1,
+        "matchedExact": 1,
+        "missingExact": 0,
+        "missingExactKeys": 0,
+        "matchedAnyColor": 1,
+        "missingAnyColor": 0,
+        "requiredFigures": 2,
+        "matchedFigures": 1
+      }
+    },
+    {
+      "id": "alvo-vazio",
+      "availableParts": [
+        ["3020", 0, 1]
+      ],
+      "requiredParts": [],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "status": "NO_DIRECT_INVENTORY"
+      }
+    },
+    {
+      "id": "completo-exato",
+      "availableParts": [
+        ["3001", 4, 2],
+        ["3001", 1, 2],
+        ["3020", 0, 1]
+      ],
+      "requiredParts": [
+        ["3001", 4, 2],
+        ["3001", 1, 2],
+        ["3020", 0, 1]
+      ],
+      "availableFigures": [
+        ["DEMO-F", 2]
+      ],
+      "requiredFigures": [
+        ["DEMO-F", 2]
+      ],
+      "expected": {
+        "required": 5,
+        "matchedExact": 5,
+        "missingExact": 0,
+        "missingExactKeys": 0,
+        "matchedAnyColor": 5,
+        "missingAnyColor": 0,
+        "requiredFigures": 2,
+        "matchedFigures": 2
+      }
+    },
+    {
+      "id": "perto-de-cem-nao-e-completo",
+      "availableParts": [
+        ["3001", 4, 9999]
+      ],
+      "requiredParts": [
+        ["3001", 4, 10000]
+      ],
+      "availableFigures": [],
+      "requiredFigures": [],
+      "expected": {
+        "required": 10000,
+        "matchedExact": 9999,
+        "missingExact": 1,
+        "missingExactKeys": 1,
+        "matchedAnyColor": 9999,
+        "missingAnyColor": 1,
+        "requiredFigures": 0,
+        "matchedFigures": 0
+      }
+    }
+  ]
+}
